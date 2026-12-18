@@ -120,8 +120,8 @@ a{color:inherit}
 .machines{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;perspective:1400px}
 .machine{position:relative;min-height:430px;transition:opacity .35s,transform .35s}
 .machine.hide{display:none}
-.machine.featured{grid-column:1/-1;min-height:340px}
-.machine.featured .art img{object-position:center top}
+.machine.featured{grid-column:1/-1;min-height:385px}
+.machine.featured .art img{object-position:center}
 .machine.featured .face.front{flex-direction:row}
 .machine.featured .art{flex:0 0 58%}
 .machine.featured .info{justify-content:center;padding:28px 32px}
@@ -238,7 +238,7 @@ a.comm-card:hover{transform:translateY(-6px) rotate(-.4deg)}
   .comm-grid .discord-card{grid-column:span 2}
   .machines{grid-template-columns:1fr 1fr}
   .machine.featured .face.front{flex-direction:column}
-  .machine.featured .art{flex:none;aspect-ratio:2/1;min-height:0}
+  .machine.featured .art{flex:none;aspect-ratio:16/9;min-height:0}
   .machine.featured{min-height:520px}
   .gallery{grid-template-columns:1fr}
   .thumbs{grid-template-columns:repeat(4,1fr)}
