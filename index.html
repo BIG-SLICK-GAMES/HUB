@@ -2,250 +2,187 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Big Slick Games — The Casino Floor</title>
-<meta name="description" content="Big Slick Games: 21 Hold'em VR on Meta Quest, PC and browser games, and everyday apps. Pick a table, spin for a game and join the community on Discord.">
-<meta name="theme-color" content="#07060d">
-<meta property="og:title" content="Big Slick Games — The Casino Floor">
+<title>Big Slick Games — Game Lobby</title>
+<meta name="description" content="Big Slick Games lobby: 21 Hold'em VR on Meta Quest, Launch 3001 on PC, browser games and apps. Join the community on Discord.">
+<meta name="theme-color" content="#0d1017">
+<meta property="og:title" content="Big Slick Games — Game Lobby">
 <meta property="og:description" content="21 Hold'em VR on Meta Quest, PC and browser games. Join the community on Discord.">
 <meta property="og:image" content="https://bigslickgames.com/assets/holdem-vr-keyart.jpg">
 <link rel="icon" href="assets/bsg-logo-center.png">
-<link rel="stylesheet" href="casino.css">
-<script src="casino.js" defer></script>
+<link rel="stylesheet" href="lobby.css">
+<script src="lobby.js" defer></script>
 </head>
 <body>
-<a class="skip" href="#floor">Skip to the games</a>
-<canvas id="chips" aria-hidden="true"></canvas>
+<a class="skip" href="#games">Skip to games</a>
 
-<header class="topbar">
-  <a class="brand" href="#top" aria-label="Big Slick Games home"><img src="assets/bsg-logo-center.png" alt=""><span>BIG SLICK<small>GAMES</small></span></a>
-  <nav aria-label="Main">
-    <a href="#floor">Casino Floor</a>
-    <a href="#spin">Spin</a>
-    <a href="#live">Live</a>
-    <a href="#vr">VR Lounge</a>
-    <a href="#community">Community</a>
+<!-- SIDEBAR -->
+<aside class="sidebar" id="sidebar" aria-label="Lobby navigation">
+  <a class="logo" href="#top"><img src="assets/bsg-logo-center.png" alt=""><span>BIG SLICK<small>GAMES</small></span></a>
+  <a class="cta-side" href="games/21-holdem-vr.html"><span class="ico">🥽</span> Get 21 Hold'em VR</a>
+  <nav class="side-nav">
+    <p class="side-title">Games</p>
+    <a href="#games" data-cat="all" class="active"><span class="ico">🏠</span>Lobby</a>
+    <a href="#games" data-cat="vr"><span class="ico">🥽</span>VR games<b class="pill new">NEW</b></a>
+    <a href="#games" data-cat="card"><span class="ico">🃏</span>Card games</a>
+    <a href="#games" data-cat="arcade"><span class="ico">🚀</span>Arcade</a>
+    <a href="#games" data-cat="pc"><span class="ico">💻</span>PC downloads</a>
+    <a href="#games" data-cat="app"><span class="ico">🧰</span>Apps</a>
+    <button class="side-random" id="random-game"><span class="ico">🎲</span>Random game</button>
+    <p class="side-title">Explore</p>
+    <a href="#live"><span class="ico"><i class="live-dot"></i></span>Live now</a>
+    <a href="#promos"><span class="ico">🎁</span>Promotions</a>
+    <a href="#lounge"><span class="ico">📸</span>VR lounge</a>
+    <p class="side-title">Community</p>
+    <a href="https://discord.gg/5GCfFpexYw" target="_blank" rel="noopener"><span class="ico dc">D</span>Discord<b class="pill" id="side-online"></b></a>
+    <a href="https://www.facebook.com/profile.php?id=61576097674557" target="_blank" rel="noopener"><span class="ico fb">f</span>Facebook</a>
+    <a href="contact.html"><span class="ico">💬</span>Support</a>
+    <a href="privacy.html"><span class="ico">🔒</span>Privacy</a>
   </nav>
-  <div class="socials">
-    <a class="soc discord" href="https://discord.gg/5GCfFpexYw" target="_blank" rel="noopener" aria-label="Join our Discord"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.3 4.4A19.6 19.6 0 0 0 15.4 3l-.6 1.3a18 18 0 0 0-5.6 0L8.6 3a19.6 19.6 0 0 0-4.9 1.5C.6 9.1-.3 13.6.1 18a19.8 19.8 0 0 0 6 3l1.3-2.1a12.8 12.8 0 0 1-2-1l.5-.4a14 14 0 0 0 12.2 0l.5.4-2 1 1.3 2.1a19.7 19.7 0 0 0 6-3c.5-5.1-.8-9.6-3.6-13.6ZM8 15.3c-1.2 0-2.2-1.1-2.2-2.4S6.8 10.5 8 10.5s2.2 1.1 2.2 2.4-1 2.4-2.2 2.4Zm8 0c-1.2 0-2.2-1.1-2.2-2.4s1-2.4 2.2-2.4 2.2 1.1 2.2 2.4-1 2.4-2.2 2.4Z"/></svg><span>Discord</span></a>
-    <a class="soc fb" href="https://www.facebook.com/profile.php?id=61576097674557" target="_blank" rel="noopener" aria-label="Big Slick Games on Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 22v-8.2h2.8l.4-3.2h-3.2V8.5c0-.9.3-1.6 1.6-1.6h1.7V4.1a23 23 0 0 0-2.5-.1c-2.5 0-4.2 1.5-4.2 4.3v2.4H7.3v3.2h2.8V22h3.4Z"/></svg><span>Facebook</span></a>
+  <p class="side-note">Virtual chips only. No real-money gambling.</p>
+</aside>
+<div class="scrim" id="scrim" hidden></div>
+
+<div class="main" id="top">
+<!-- TOP BAR -->
+<header class="topbar">
+  <button class="burger" id="burger" aria-label="Open menu" aria-controls="sidebar" aria-expanded="false"><i></i><i></i><i></i></button>
+  <a class="logo mobile-logo" href="#top"><img src="assets/bsg-logo-center.png" alt="Big Slick Games"></a>
+  <label class="search"><span aria-hidden="true">🔍</span><input id="search" type="search" placeholder="Search games" autocomplete="off" aria-label="Search games"></label>
+  <div class="top-actions">
+    <a class="btn outline" href="https://www.facebook.com/profile.php?id=61576097674557" target="_blank" rel="noopener">Facebook</a>
+    <a class="btn discord" href="https://discord.gg/5GCfFpexYw" target="_blank" rel="noopener">Join Discord</a>
   </div>
-  <button class="menu-btn" aria-expanded="false" aria-controls="drawer" aria-label="Open menu"><i></i><i></i><i></i></button>
 </header>
-<div id="drawer" class="drawer" hidden>
-  <a href="#floor">Casino Floor</a><a href="#spin">Spin for a game</a><a href="#live">Live now</a><a href="#vr">VR Lounge</a><a href="#community">Community</a>
-  <a href="https://discord.gg/5GCfFpexYw" target="_blank" rel="noopener">Join Discord</a><a href="https://www.facebook.com/profile.php?id=61576097674557" target="_blank" rel="noopener">Facebook</a>
-</div>
 
-<main id="top">
-<!-- HERO -->
-<section class="hero">
-  <div class="hero-bg" aria-hidden="true"></div>
-  <div class="marquee-frame">
-    <div class="bulbs" aria-hidden="true"></div>
-    <p class="neon-open"><span class="dot"></span> THE FLOOR IS OPEN</p>
-    <img class="hero-logo" src="assets/bsg-logo-center.png" alt="Big Slick Games">
-    <h1>Pick a table. <em>Play your hand.</em></h1>
-    <p class="lead">A neon VR card room on Meta Quest, rocket runs on PC, quick browser games and a community that plays together. Tap the felt to throw some chips.</p>
-    <div class="cta-row">
-      <a class="btn gold" href="games/21-holdem-vr.html"><span>♠</span> Get 21 Hold'em VR</a>
-      <a class="btn discord" href="https://discord.gg/5GCfFpexYw" target="_blank" rel="noopener">Join the Discord</a>
-      <a class="btn ghost" href="#spin">Feeling lucky?</a>
+<main>
+<!-- HERO SLIDER + SIDE PROMOS -->
+<section class="hero" aria-label="Featured">
+  <div class="slider" id="slider">
+    <div class="slide active fit" style="--bg:url(assets/holdem-vr-keyart.jpg)">
+      <div class="slide-copy"><span class="kicker">NEW ON META QUEST</span><h1>21 Hold'em VR</h1><p>Blackjack scoring meets Texas Hold'em betting. Toss real-feeling chips at a neon table.</p><a class="btn primary big" href="games/21-holdem-vr.html">Get it on Meta Quest</a></div>
     </div>
+    <div class="slide fit" style="--bg:url(assets/launch-3001-banner.png)">
+      <div class="slide-copy"><span class="kicker">FREE ON WINDOWS PC</span><h2>Launch 3001</h2><p>31 routes of asteroids, switch mazes and swinging cranes. Land it upright.</p><a class="btn primary big" href="https://bigslickgames.com/Launch3001/download/">Download free</a></div>
+    </div>
+    <div class="slide" style="--bg:url(assets/vr/hall.jpg)">
+      <div class="slide-copy"><span class="kicker">COMMUNITY</span><h2>Join the Big Slick Discord</h2><p>Build news first, tester chat, bug reports and your best clips.</p><a class="btn discord big" href="https://discord.gg/5GCfFpexYw" target="_blank" rel="noopener">Join Discord</a></div>
+    </div>
+    <button class="sl-nav prev" aria-label="Previous slide">‹</button><button class="sl-nav next" aria-label="Next slide">›</button>
+    <div class="dots" aria-label="Choose slide"></div>
   </div>
-  <div class="ticker" aria-hidden="true"><div class="ticker-track">
-    <span>♠ 21 HOLD'EM VR — EARLY ACCESS ON META QUEST</span><span>♥ LAUNCH 3001 — FREE ON WINDOWS PC</span><span>♦ JOIN THE BIG SLICK DISCORD</span><span>♣ BALL — PLAY IN YOUR BROWSER</span><span>♠ ROBOT BAND LIVE IN THE VR HALL</span><span>♥ SHARE YOUR CLIPS IN #SCREENSHOTS</span>
-    <span>♠ 21 HOLD'EM VR — EARLY ACCESS ON META QUEST</span><span>♥ LAUNCH 3001 — FREE ON WINDOWS PC</span><span>♦ JOIN THE BIG SLICK DISCORD</span><span>♣ BALL — PLAY IN YOUR BROWSER</span><span>♠ ROBOT BAND LIVE IN THE VR HALL</span><span>♥ SHARE YOUR CLIPS IN #SCREENSHOTS</span>
-  </div></div>
-</section>
-
-<!-- LIVE STRIP -->
-<section id="live" class="live section" aria-labelledby="live-title">
-  <div class="sec-head"><p class="eyebrow"><span class="live-dot"></span> LIVE FROM THE FLOOR</p><h2 id="live-title">What's happening right now</h2></div>
-  <div class="live-grid">
-    <article class="live-card vr-live">
-      <h3>21 Hold'em VR tables</h3>
-      <ul id="vr-tables" class="tables-list"><li class="muted">Checking the tables…</li></ul>
-      <p class="live-foot" id="vr-total">&nbsp;</p>
-      <a class="btn small gold" href="games/21-holdem-vr.html">Take a seat on Quest</a>
-    </article>
-    <article class="live-card discord-live">
-      <h3>Big Slick Discord</h3>
-      <div class="stat-row">
-        <div class="stat"><b id="dc-online" data-count>–</b><span><i class="green"></i>online now</span></div>
-        <div class="stat"><b id="dc-members" data-count>–</b><span>members</span></div>
-      </div>
-      <p class="live-foot">Game chat, builds for testers, bug reports and clips.</p>
-      <a class="btn small discord" href="https://discord.gg/5GCfFpexYw" target="_blank" rel="noopener">Join the conversation</a>
-    </article>
-    <article class="live-card clock-live">
-      <h3>Tonight in the VR hall</h3>
-      <ul class="tonight">
-        <li><b>🎸</b> Robot band on the stage, six original songs</li>
-        <li><b>🍸</b> The Big Slick Bar is serving</li>
-        <li><b>🤖</b> Robot players fill the seats in bot practice</li>
-        <li><b>🎁</b> Daily chip bonus waiting in the lobby</li>
-      </ul>
-      <p class="live-foot" id="local-time">&nbsp;</p>
-    </article>
+  <div class="side-promos">
+    <a class="mini-promo bonus" href="#promos"><span class="mp-k">IN 21 HOLD'EM VR</span><b>Daily chip bonus</b><span>Free virtual chips every day in the lobby</span><i>🎁</i></a>
+    <a class="mini-promo live" href="#live"><span class="mp-k"><i class="live-dot"></i> LIVE</span><b id="mp-live">Tables open now</b><span>1/2, 5/10 and 25/50 stakes</span><i>♠</i></a>
   </div>
 </section>
 
-<!-- CASINO FLOOR -->
-<section id="floor" class="floor section" aria-labelledby="floor-title">
-  <div class="sec-head">
-    <p class="eyebrow">THE CASINO FLOOR</p>
-    <h2 id="floor-title">Choose your game</h2>
-    <div class="chip-filters" role="group" aria-label="Filter games">
-      <button class="chip-btn active" data-filter="all" aria-pressed="true">All</button>
-      <button class="chip-btn" data-filter="vr" aria-pressed="false">VR</button>
-      <button class="chip-btn" data-filter="pc" aria-pressed="false">PC</button>
-      <button class="chip-btn" data-filter="web" aria-pressed="false">Browser</button>
-      <button class="chip-btn" data-filter="app" aria-pressed="false">Apps</button>
-    </div>
+<!-- CATEGORY TABS -->
+<nav class="cats" aria-label="Game categories">
+  <button class="cat active" data-cat="all"><span>🏠</span>Lobby</button>
+  <button class="cat" data-cat="vr"><span>🥽</span>VR</button>
+  <button class="cat" data-cat="card"><span>🃏</span>Card games</button>
+  <button class="cat" data-cat="arcade"><span>🚀</span>Arcade</button>
+  <button class="cat" data-cat="pc"><span>💻</span>PC</button>
+  <button class="cat" data-cat="app"><span>🧰</span>Apps</button>
+</nav>
+
+<!-- GAMES -->
+<section id="games" class="row" aria-labelledby="games-title">
+  <div class="row-head"><h2 id="games-title"><span>🔥</span> <span id="games-label">Top games</span></h2><span class="count" id="games-count"></span></div>
+  <div class="grid" id="grid">
+    <article class="tile" data-cat="vr card" data-name="21 hold'em vr holdem poker blackjack quest">
+      <div class="thumb"><img src="assets/holdem-vr-keyart.jpg" alt=""><span class="badge new">NEW</span><span class="badge vr">VR</span>
+        <div class="hover"><a class="play" href="games/21-holdem-vr.html" aria-label="Get 21 Hold'em VR">▶</a><a class="info" href="games/21-holdem-vr.html">Details</a></div></div>
+      <h3>21 Hold'em VR</h3><p>Meta Quest</p>
+    </article>
+    <article class="tile" data-cat="arcade pc" data-name="launch 3001 rocket space">
+      <div class="thumb"><img src="assets/launch-3001-banner.png" alt="" loading="lazy" style="object-position:8% center"><span class="badge hot">FREE</span>
+        <div class="hover"><a class="play" href="https://bigslickgames.com/Launch3001/download/" aria-label="Download Launch 3001">▶</a><a class="info" href="https://bigslickgames.com/Launch3001/">Play in browser</a></div></div>
+      <h3>Launch 3001</h3><p>Windows PC · Browser</p>
+    </article>
+    <article class="tile" data-cat="card" data-name="21 hold'em holdem browser poker cards">
+      <div class="thumb"><img src="assets/generated-holdem.png" alt="" loading="lazy">
+        <div class="hover"><a class="play" href="https://bigslickgames.com/21holdem/" aria-label="Play 21 Hold'em">▶</a></div></div>
+      <h3>21 Hold'em</h3><p>Browser</p>
+    </article>
+    <article class="tile" data-cat="arcade" data-name="ball arcade">
+      <div class="thumb ball"><span class="ballshape"></span><strong>BALL</strong>
+        <div class="hover"><a class="play" href="https://bigslickgames.com/BALLHD/" aria-label="Play BALL">▶</a></div></div>
+      <h3>BALL</h3><p>Browser</p>
+    </article>
+    <article class="tile" data-cat="app" data-name="yourpetcare pet care app">
+      <div class="thumb app pet"><span>✚</span><strong>YourPetCare</strong>
+        <div class="hover"><a class="play" href="https://bigslickgames.com/ypc/" aria-label="Open YourPetCare">▶</a></div></div>
+      <h3>YourPetCare</h3><p>Everyday app</p>
+    </article>
+    <article class="tile" data-cat="app" data-name="loandesk loan desk work tool">
+      <div class="thumb app loans"><span>▤</span><strong>LoanDesk</strong>
+        <div class="hover"><a class="play" href="https://bigslickgames.com/loans/" aria-label="Open LoanDesk">▶</a></div></div>
+      <h3>LoanDesk</h3><p>Work tool</p>
+    </article>
   </div>
-  <div class="machines">
-    <article class="machine featured" data-tags="vr" tabindex="-1">
-      <div class="machine-inner">
-        <div class="face front">
-          <div class="lights" aria-hidden="true"></div>
-          <a class="art" href="games/21-holdem-vr.html"><img src="assets/holdem-vr-keyart.jpg" alt="21 Hold'em VR: Blackjack scoring meets Texas Hold'em betting"><span class="tag hot">EARLY ACCESS</span></a>
-          <div class="info"><p class="kind">META QUEST · VR</p><h3>21 Hold'em VR</h3><p>Sit at a neon table with robot players, toss real-feeling chips, knock to check and hit or stand to 21.</p>
-          <div class="btns"><a class="btn small gold" href="games/21-holdem-vr.html">Get it on Meta Quest</a><button class="btn small ghost flip" aria-label="More about 21 Hold'em VR">More ↻</button></div></div>
-        </div>
-        <div class="face back"><h3>21 Hold'em VR</h3><ul><li>Hold'em meets 21: one private card, shared cards, get closest to 21</li><li>Physical chip betting, fist-knock check, card-throw fold</li><li>Online tables 1/2, 5/10, 25/50 plus bot practice</li><li>Robot band, bar and waitresses in a giant neon hall</li><li>Virtual chips only, no cash value</li></ul><div class="btns"><a class="btn small gold" href="games/21-holdem-vr.html">Download page</a><button class="btn small ghost flip">Back ↺</button></div></div>
-      </div>
-    </article>
-    <article class="machine" data-tags="pc web">
-      <div class="machine-inner">
-        <div class="face front">
-          <div class="lights" aria-hidden="true"></div>
-          <a class="art" href="https://bigslickgames.com/Launch3001/download/"><img src="assets/launch-3001-banner.png" alt="Launch 3001 rocket artwork" loading="lazy"><span class="tag">FREE ON PC</span></a>
-          <div class="info"><p class="kind">WINDOWS PC · BROWSER</p><h3>Launch 3001</h3><p>Fly a courier rocket through 31 routes and land it upright.</p>
-          <div class="btns"><a class="btn small gold" href="https://bigslickgames.com/Launch3001/download/">Download for PC</a><button class="btn small ghost flip" aria-label="More about Launch 3001">More ↻</button></div></div>
-        </div>
-        <div class="face back"><h3>Launch 3001</h3><ul><li>31 routes: asteroids, switch mazes, timed doors, swinging cranes</li><li>Free Windows download for the smoothest play</li><li>Or try it straight in your browser</li></ul><div class="btns"><a class="btn small gold" href="https://bigslickgames.com/Launch3001/download/">Download</a><a class="btn small ghost" href="https://bigslickgames.com/Launch3001/">Play in browser</a><button class="btn small ghost flip">Back ↺</button></div></div>
-      </div>
-    </article>
-    <article class="machine" data-tags="web">
-      <div class="machine-inner">
-        <div class="face front">
-          <div class="lights" aria-hidden="true"></div>
-          <a class="art" href="https://bigslickgames.com/21holdem/"><img src="assets/generated-holdem.png" alt="21 Hold'em card game artwork" loading="lazy"><span class="tag">BROWSER</span></a>
-          <div class="info"><p class="kind">BROWSER CARD GAME</p><h3>21 Hold'em</h3><p>The original 21 Hold'em lobby, right in your browser.</p>
-          <div class="btns"><a class="btn small gold" href="https://bigslickgames.com/21holdem/">Open the lobby</a><button class="btn small ghost flip" aria-label="More about 21 Hold'em">More ↻</button></div></div>
-        </div>
-        <div class="face back"><h3>21 Hold'em</h3><ul><li>The web edition of the card game</li><li>No download: open the lobby and take a seat</li><li>Want it in VR? Get 21 Hold'em VR on Quest</li></ul><div class="btns"><a class="btn small gold" href="https://bigslickgames.com/21holdem/">Play</a><button class="btn small ghost flip">Back ↺</button></div></div>
-      </div>
-    </article>
-    <article class="machine" data-tags="web">
-      <div class="machine-inner">
-        <div class="face front">
-          <div class="lights" aria-hidden="true"></div>
-          <a class="art ball-art" href="https://bigslickgames.com/BALLHD/" aria-label="Play BALL"><span class="orbit"></span><span class="ballshape"></span><strong>BALL</strong><span class="tag">BROWSER</span></a>
-          <div class="info"><p class="kind">BROWSER GAME</p><h3>BALL</h3><p>A quick change of pace. Keep it moving.</p>
-          <div class="btns"><a class="btn small gold" href="https://bigslickgames.com/BALLHD/">Play BALL</a><button class="btn small ghost flip" aria-label="More about BALL">More ↻</button></div></div>
-        </div>
-        <div class="face back"><h3>BALL</h3><ul><li>Fast arcade play in the browser</li><li>Chat about it in #ball-hd on Discord</li></ul><div class="btns"><a class="btn small gold" href="https://bigslickgames.com/BALLHD/">Play</a><button class="btn small ghost flip">Back ↺</button></div></div>
-      </div>
-    </article>
-    <article class="machine" data-tags="app">
-      <div class="machine-inner">
-        <div class="face front">
-          <div class="lights" aria-hidden="true"></div>
-          <a class="art app-art pet" href="https://bigslickgames.com/ypc/"><span class="sym">✚</span><strong>YourPetCare</strong><span class="tag">APP</span></a>
-          <div class="info"><p class="kind">EVERYDAY APP</p><h3>YourPetCare</h3><p>Pet records, vaccinations and walks in one place.</p>
-          <div class="btns"><a class="btn small gold" href="https://bigslickgames.com/ypc/">Open</a></div></div>
-        </div>
-      </div>
-    </article>
-    <article class="machine" data-tags="app">
-      <div class="machine-inner">
-        <div class="face front">
-          <div class="lights" aria-hidden="true"></div>
-          <a class="art app-art loans" href="https://bigslickgames.com/loans/"><span class="sym">▤</span><strong>LoanDesk</strong><span class="tag">WORK TOOL</span></a>
-          <div class="info"><p class="kind">WORK TOOL</p><h3>LoanDesk</h3><p>A dedicated workspace for loan paperwork.</p>
-          <div class="btns"><a class="btn small gold" href="https://bigslickgames.com/loans/">Open</a></div></div>
-        </div>
-      </div>
-    </article>
-    <article class="machine community-tile" data-tags="always">
-      <div class="machine-inner">
-        <div class="face front">
-          <div class="lights" aria-hidden="true"></div>
-          <a class="art app-art dc" href="https://discord.gg/5GCfFpexYw" target="_blank" rel="noopener"><span class="sym">💬</span><strong>Big Slick Discord</strong><span class="tag">COMMUNITY</span></a>
-          <div class="info"><p class="kind">COMMUNITY</p><h3>Join the table talk</h3><p>Build news, testers, clips and support.</p>
-          <div class="btns"><a class="btn small discord" href="https://discord.gg/5GCfFpexYw" target="_blank" rel="noopener">Join Discord</a></div></div>
-        </div>
-      </div>
-    </article>
+  <p class="empty" id="empty" hidden>No games match that search.</p>
+</section>
+
+<!-- LIVE -->
+<section id="live" class="row" aria-labelledby="live-title">
+  <div class="row-head"><h2 id="live-title"><i class="live-dot"></i> Live now</h2></div>
+  <div class="live-rail">
+    <div class="live-card">
+      <div class="lc-head"><span>♠</span><div><b>21 Hold'em VR tables</b><small>Updated every minute</small></div></div>
+      <ul id="vr-tables" class="tables"><li class="muted">Checking the tables…</li></ul>
+      <a class="btn primary" href="games/21-holdem-vr.html">Take a seat on Quest</a>
+    </div>
+    <div class="live-card">
+      <div class="lc-head"><span class="dc">D</span><div><b>Big Slick Discord</b><small>Live community counts</small></div></div>
+      <div class="stats"><div><b id="dc-online">–</b><small><i class="dot-green"></i> online now</small></div><div><b id="dc-members">–</b><small>members</small></div></div>
+      <a class="btn discord" href="https://discord.gg/5GCfFpexYw" target="_blank" rel="noopener">Join the chat</a>
+    </div>
+    <div class="live-card">
+      <div class="lc-head"><span>🎸</span><div><b>In the VR hall</b><small>Always open</small></div></div>
+      <ul class="feed"><li>Robot band playing six original songs</li><li>The Big Slick Bar is serving</li><li>Robot players fill bot practice tables</li><li>Daily chip bonus in the lobby</li></ul>
+    </div>
   </div>
 </section>
 
-<!-- SLOT MACHINE -->
-<section id="spin" class="spin section" aria-labelledby="spin-title">
-  <div class="sec-head"><p class="eyebrow">CAN'T DECIDE?</p><h2 id="spin-title">Spin for a game</h2></div>
-  <div class="slot">
-    <div class="slot-top"><span>BIG SLICK</span><b>JACKPOT</b></div>
-    <div class="slot-body">
-      <div class="reels" aria-hidden="true"><div class="reel"><div class="strip"></div></div><div class="reel"><div class="strip"></div></div><div class="reel"><div class="strip"></div></div></div>
-      <button class="lever" aria-label="Pull the lever"><span class="knob"></span><span class="arm"></span></button>
-    </div>
-    <p class="slot-result" id="slot-result" aria-live="polite">Pull the lever or press SPIN.</p>
-    <div class="slot-actions"><button class="btn gold" id="spin-btn">SPIN</button><a class="btn ghost" id="slot-go" href="#floor" hidden>Play it</a></div>
-    <p class="fine">Just for fun: it picks a game for you. No bets, no prizes.</p>
+<!-- PROMOTIONS -->
+<section id="promos" class="row" aria-labelledby="promo-title">
+  <div class="row-head"><h2 id="promo-title"><span>🎁</span> Promotions</h2></div>
+  <div class="promos">
+    <article class="promo p1"><span class="tag">21 HOLD'EM VR</span><h3>Daily chip bonus</h3><p>Open the lobby once a day and claim free virtual chips to keep playing.</p><a class="btn primary" href="games/21-holdem-vr.html">Get the game</a></article>
+    <article class="promo p2"><span class="tag">EARLY ACCESS</span><h3>Play before launch</h3><p>Join the early access channel on Meta Quest and help shape the game.</p><a class="btn primary" href="games/21-holdem-vr.html">Join early access</a></article>
+    <article class="promo p3"><span class="tag">COMMUNITY</span><h3>Testers wanted</h3><p>Get build news first and report bugs straight to the team on Discord.</p><a class="btn discord" href="https://discord.gg/5GCfFpexYw" target="_blank" rel="noopener">Join Discord</a></article>
   </div>
+  <p class="fine">Promotions give virtual chips or access only. Virtual chips have no cash value and can't be withdrawn.</p>
 </section>
 
 <!-- VR LOUNGE -->
-<section id="vr" class="vr section" aria-labelledby="vr-title">
-  <div class="sec-head"><p class="eyebrow">THE VR LOUNGE</p><h2 id="vr-title">Inside 21 Hold'em VR</h2></div>
-  <div class="gallery">
-    <div class="stage-view"><img id="g-main" src="assets/vr/hall.jpg" alt="The 21 Hold'em VR hall with tables, robot players, stage and bar"><p id="g-cap">The hall: tables, robot players, the stage and the bar.</p>
-      <button class="g-nav prev" aria-label="Previous screenshot">‹</button><button class="g-nav next" aria-label="Next screenshot">›</button></div>
-    <div class="thumbs" role="list">
-      <button role="listitem" class="active" data-src="assets/vr/hall.jpg" data-cap="The hall: tables, robot players, the stage and the bar."><img src="assets/vr/hall.jpg" alt="" loading="lazy"></button>
-      <button role="listitem" data-src="assets/vr/seat.jpg" data-cap="Your seat at the main table."><img src="assets/vr/seat.jpg" alt="" loading="lazy"></button>
-      <button role="listitem" data-src="assets/vr/call.jpg" data-cap="Toss chips onto the felt to call or raise."><img src="assets/vr/call.jpg" alt="" loading="lazy"></button>
-      <button role="listitem" data-src="assets/vr/showdown.jpg" data-cap="Showdown: closest to 21 takes the pot."><img src="assets/vr/showdown.jpg" alt="" loading="lazy"></button>
-      <button role="listitem" data-src="assets/vr/stage.jpg" data-cap="The robot band plays live on stage."><img src="assets/vr/stage.jpg" alt="" loading="lazy"></button>
-      <button role="listitem" data-src="assets/vr/bar.jpg" data-cap="The Big Slick Bar."><img src="assets/vr/bar.jpg" alt="" loading="lazy"></button>
-      <button role="listitem" data-src="assets/vr/robots.jpg" data-cap="Every opponent is a different robot."><img src="assets/vr/robots.jpg" alt="" loading="lazy"></button>
-      <button role="listitem" data-src="assets/vr/shop.jpg" data-cap="The Chip Boutique."><img src="assets/vr/shop.jpg" alt="" loading="lazy"></button>
-    </div>
-  </div>
-  <div class="vr-cta"><a class="btn gold" href="games/21-holdem-vr.html">Get 21 Hold'em VR on Meta Quest</a><span>Quest 2, Quest Pro, Quest 3 and 3S · Early access</span></div>
-</section>
-
-<!-- COMMUNITY -->
-<section id="community" class="community section" aria-labelledby="comm-title">
-  <div class="sec-head"><p class="eyebrow">THE COMMUNITY</p><h2 id="comm-title">Pull up a chair with us</h2></div>
-  <div class="comm-grid">
-    <a class="comm-card discord-card" href="https://discord.gg/5GCfFpexYw" target="_blank" rel="noopener">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.3 4.4A19.6 19.6 0 0 0 15.4 3l-.6 1.3a18 18 0 0 0-5.6 0L8.6 3a19.6 19.6 0 0 0-4.9 1.5C.6 9.1-.3 13.6.1 18a19.8 19.8 0 0 0 6 3l1.3-2.1a12.8 12.8 0 0 1-2-1l.5-.4a14 14 0 0 0 12.2 0l.5.4-2 1 1.3 2.1a19.7 19.7 0 0 0 6-3c.5-5.1-.8-9.6-3.6-13.6ZM8 15.3c-1.2 0-2.2-1.1-2.2-2.4S6.8 10.5 8 10.5s2.2 1.1 2.2 2.4-1 2.4-2.2 2.4Zm8 0c-1.2 0-2.2-1.1-2.2-2.4s1-2.4 2.2-2.4 2.2 1.1 2.2 2.4-1 2.4-2.2 2.4Z"/></svg>
-      <h3>Discord</h3>
-      <p>Chat with players, get build news first, report bugs and share your best hands.</p>
-      <ul class="channels"><li># 21-holdem-vr</li><li># launch3001</li><li># ball-hd</li><li># screenshots-and-clips</li><li># ideas-and-feedback</li></ul>
-      <span class="btn discord">Join the Discord <b id="dc-online-2"></b></span>
-    </a>
-    <a class="comm-card fb-card" href="https://www.facebook.com/profile.php?id=61576097674557" target="_blank" rel="noopener">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 22v-8.2h2.8l.4-3.2h-3.2V8.5c0-.9.3-1.6 1.6-1.6h1.7V4.1a23 23 0 0 0-2.5-.1c-2.5 0-4.2 1.5-4.2 4.3v2.4H7.3v3.2h2.8V22h3.4Z"/></svg>
-      <h3>Facebook</h3>
-      <p>Follow Big Slick Games for updates, new releases and behind-the-scenes posts. Message us any time.</p>
-      <span class="btn fb">Follow on Facebook</span>
-    </a>
-    <div class="comm-card help-card">
-      <h3>Need a hand?</h3>
-      <p>Open a ticket in Discord's #support-ticket channel, or reach us through the contact page.</p>
-      <div class="btns"><a class="btn small ghost" href="contact.html">Contact</a><a class="btn small ghost" href="privacy.html">Privacy</a></div>
-    </div>
+<section id="lounge" class="row" aria-labelledby="lounge-title">
+  <div class="row-head"><h2 id="lounge-title"><span>📸</span> Inside 21 Hold'em VR</h2><div class="arrows"><button class="arr" data-dir="-1" aria-label="Scroll left">‹</button><button class="arr" data-dir="1" aria-label="Scroll right">›</button></div></div>
+  <div class="strip" id="strip">
+    <button class="shot" data-src="assets/vr/hall.jpg"><img src="assets/vr/hall.jpg" alt="" loading="lazy"><span>The hall</span></button>
+    <button class="shot" data-src="assets/vr/seat.jpg"><img src="assets/vr/seat.jpg" alt="" loading="lazy"><span>Your seat</span></button>
+    <button class="shot" data-src="assets/vr/call.jpg"><img src="assets/vr/call.jpg" alt="" loading="lazy"><span>Toss chips to call</span></button>
+    <button class="shot" data-src="assets/vr/showdown.jpg"><img src="assets/vr/showdown.jpg" alt="" loading="lazy"><span>Showdown</span></button>
+    <button class="shot" data-src="assets/vr/stage.jpg"><img src="assets/vr/stage.jpg" alt="" loading="lazy"><span>Robot band</span></button>
+    <button class="shot" data-src="assets/vr/bar.jpg"><img src="assets/vr/bar.jpg" alt="" loading="lazy"><span>The bar</span></button>
+    <button class="shot" data-src="assets/vr/robots.jpg"><img src="assets/vr/robots.jpg" alt="" loading="lazy"><span>Robot players</span></button>
+    <button class="shot" data-src="assets/vr/shop.jpg"><img src="assets/vr/shop.jpg" alt="" loading="lazy"><span>Chip Boutique</span></button>
   </div>
 </section>
 </main>
 
 <footer class="foot">
-  <div class="foot-brand"><img src="assets/bsg-logo-center.png" alt=""><div><b>BIG SLICK GAMES</b><span>Games. Apps. Ideas in motion.</span></div></div>
-  <nav aria-label="Footer"><a href="#floor">Games</a><a href="games/21-holdem-vr.html">21 Hold'em VR</a><a href="https://discord.gg/5GCfFpexYw" target="_blank" rel="noopener">Discord</a><a href="https://www.facebook.com/profile.php?id=61576097674557" target="_blank" rel="noopener">Facebook</a><a href="contact.html">Contact</a><a href="privacy.html">Privacy</a></nav>
-  <p class="disclaimer">All Big Slick games use virtual chips with no cash value. There is no real-money gambling and nothing can be cashed out. © 2026 Big Slick Games.</p>
+  <div class="foot-cols">
+    <div><a class="logo" href="#top"><img src="assets/bsg-logo-center.png" alt=""><span>BIG SLICK<small>GAMES</small></span></a><p>Independent games and everyday apps.</p></div>
+    <div><h4>Games</h4><a href="games/21-holdem-vr.html">21 Hold'em VR</a><a href="https://bigslickgames.com/Launch3001/download/">Launch 3001</a><a href="https://bigslickgames.com/21holdem/">21 Hold'em</a><a href="https://bigslickgames.com/BALLHD/">BALL</a></div>
+    <div><h4>Community</h4><a href="https://discord.gg/5GCfFpexYw" target="_blank" rel="noopener">Discord</a><a href="https://www.facebook.com/profile.php?id=61576097674557" target="_blank" rel="noopener">Facebook</a></div>
+    <div><h4>Help</h4><a href="contact.html">Contact</a><a href="privacy.html">Privacy</a></div>
+  </div>
+  <p class="disclaimer">All Big Slick games use virtual chips with no cash value. There is no real-money gambling, nothing can be cashed out, and in-game purchases only add virtual chips. © 2026 Big Slick Games.</p>
 </footer>
+</div>
+
+<dialog id="lightbox" aria-label="Screenshot"><img alt=""><button class="close" aria-label="Close">✕</button></dialog>
 </body>
 </html>
