@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Chip Store | Big Slick Games</title>
+  <title>Shop | Big Slick Games</title>
   <style>
     :root { color-scheme: dark; --ink:#fff; --soft:#c5cad3; --muted:#8f96a3; --orange:#ff6a00; --gold:#ffb13b; --green:#46dfa0; --panel:rgba(13,17,25,.9); --line:rgba(255,106,0,.48); }
     * { box-sizing: border-box; }
@@ -56,18 +56,13 @@
       <a class="site-nav__link" href="./contact.html">Contact</a>
     </nav>
     <header class="hero">
-      <div><h1>Chip Store</h1><p class="lead">The Big Slick Games wallet powers the whole ecosystem. Buy chips here and use the same signed-in balance across 21 Hold'em and every BSG game.</p></div>
+      <div><h1>Shop</h1><p class="lead">Chips are not sold on this website. 21 Hold'em VR chips are virtual, have no cash value and can only be bought inside the game on Meta Quest, through the Meta Horizon Store.</p></div>
       <img src="./assets/icon-21-stackem-simple.png?v=20260716a" alt="">
     </header>
     <section id="sessionStatus" class="status"><span>Checking shared session...</span><strong>BSG Wallet</strong></section>
-    <section id="shopGrid" class="grid" aria-label="Chip packages"></section>
+    <section id="shopGrid" class="grid" aria-label="Games"></section>
   </main>
   <script>
-    const fallbackPackages = [
-      { sTitle: 'Starter Stack', nChips: 5000, nPrice: 0.99, sCurrency: 'AUD' },
-      { sTitle: 'Table Refill', nChips: 15000, nPrice: 2.99, sCurrency: 'AUD' },
-      { sTitle: 'Night Session', nChips: 50000, nPrice: 7.99, sCurrency: 'AUD' },
-    ];
     const launch3001Product = {
       sType: 'game',
       sTitle: 'Launch 3001',
@@ -84,41 +79,13 @@
     const grid = document.getElementById('shopGrid');
     const loginLink = document.getElementById('loginLink');
     const money = (value, currency = 'AUD') => new Intl.NumberFormat('en-AU', { style: 'currency', currency }).format(Number(value) || 0);
-    const chips = (value) => new Intl.NumberFormat('en-US').format(Number(value) || 0);
-    let gameBaseUrl = '/';
-
-    async function loadProjectConfig() {
-      try {
-        const response = await fetch('./projects.json');
-        const payload = await response.json();
-        gameBaseUrl = payload?.projects?.find((item) => item.id === '21holdem-game')?.url || gameBaseUrl;
-      } catch {
-        gameBaseUrl = '/';
-      }
-    }
-
-    function resolveGameUrl(path) {
-      try {
-        const parsedUrl = new URL(gameBaseUrl, window.location.href);
-        parsedUrl.pathname = path;
-        parsedUrl.search = '';
-        parsedUrl.hash = '';
-        return parsedUrl.toString();
-      } catch {
-        return path;
-      }
-    }
-
-    function gameFetch(path, options = {}) {
-      return fetch(resolveGameUrl(path), options);
-    }
 
     function setStatus(message, strong = 'BSG Wallet') {
       status.innerHTML = `<span>${message}</span><strong>${strong}</strong>`;
     }
 
-    function render(items) {
-      const products = [...items, launch3001Product];
+    function render() {
+      const products = [launch3001Product];
       grid.innerHTML = products.map((item) => {
         if (item.sType === 'game' && item.sProductId === 'launch3001') {
           const owned = localStorage.getItem(launch3001OwnedKey) === 'true';
@@ -134,38 +101,15 @@
           `;
         }
 
-        return `
-          <article class="store-card">
-            <div><span>Chip Package</span><h2>${item.sTitle || 'Chip Pack'}</h2></div>
-            <div><div class="chips">${chips(item.nChips)}</div><div class="price">${money(item.nPrice, item.sCurrency || 'AUD')} AUD</div></div>
-            <button type="button" data-price="${Number(item.nPrice)}"${token ? '' : ' disabled'}>${token ? 'Buy Chips' : 'Sign in to buy'}</button>
-          </article>
-        `;
+        return '';
       }).join('');
     }
 
-    async function loadShop() {
-      await loadProjectConfig();
+    function loadShop() {
       loginLink.href = token ? './index.html' : './login/';
       loginLink.textContent = token ? 'Signed in' : 'Sign in';
-      if (!token) {
-        setStatus('Sign in once and your BSG wallet follows you across the hub and game.', 'Signed out');
-        grid.dataset.liveItems = JSON.stringify(fallbackPackages);
-        render(fallbackPackages);
-        return;
-      }
-      setStatus('Signed in with the shared BSG session cookie.', 'Active');
-      try {
-        const response = await gameFetch('/api/v1/shop', { headers: { Authorization: token } });
-        const payload = await response.json();
-        const items = Array.isArray(payload?.data) && payload.data.length ? payload.data : fallbackPackages;
-        grid.dataset.liveItems = JSON.stringify(items);
-        render(items);
-      } catch {
-        grid.dataset.liveItems = JSON.stringify(fallbackPackages);
-        render(fallbackPackages);
-        setStatus('Store preview loaded. Live shop API was not reachable from this hub route.', 'Preview');
-      }
+      setStatus('Chips for 21 Hold\'em VR are sold only in the game on Meta Quest.', 'Shop');
+      render();
     }
 
     grid.addEventListener('click', async (event) => {
@@ -177,27 +121,8 @@
         if (!confirmed) return;
         localStorage.setItem(launch3001OwnedKey, 'true');
         setStatus('Launch 3001 full game unlocked. Return to the hub and DEMO will show as PLAY.', 'Purchased');
-        render(grid.dataset.liveItems ? JSON.parse(grid.dataset.liveItems) : fallbackPackages);
+        render();
         return;
-      }
-
-      if (!token) return;
-      button.disabled = true;
-      button.textContent = 'Starting...';
-      try {
-        const response = await gameFetch('/api/v1/shop/buy', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json', Authorization: token },
-          body: JSON.stringify({ nPrice: Number(button.dataset.price) }),
-        });
-        const payload = await response.json();
-        if (payload?.data?.checkoutUrl) window.location.assign(payload.data.checkoutUrl);
-        else setStatus(payload?.message || 'Purchase completed.', 'Success');
-      } catch {
-        setStatus('Unable to start checkout from the hub. Open the game shop if this persists.', 'Checkout');
-      } finally {
-        button.disabled = false;
-        button.textContent = 'Buy Chips';
       }
     });
 
