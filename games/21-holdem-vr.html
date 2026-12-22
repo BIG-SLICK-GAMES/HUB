@@ -3,12 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Get 21 Hold'em VR on Meta Quest | Big Slick Games</title>
-<meta name="description" content="21 Hold'em VR is in early access on Meta Quest. Join the testing channel and install it on your headset.">
+<title>21 Hold'em VR: Get the game, help and support | Big Slick Games</title>
+<meta name="description" content="21 Hold'em VR on Meta Quest: how to install, how to play, controls, chips and purchases, online play, safety, troubleshooting and support.">
 <meta name="theme-color" content="#101113">
 <style>
   :root { color-scheme:dark; --bg:#101113; --panel:#1b1d20; --text:#f5f3ef; --muted:#aaa9a5; --orange:#ff793e; --cyan:#46dcf5; --line:#343538; }
   * { box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
   body { margin:0; background:var(--bg); color:var(--text); font:16px/1.6 Arial, Helvetica, sans-serif; }
   a { color:inherit; }
   main { max-width:900px; margin:0 auto; padding:36px 22px 64px; }
@@ -24,12 +25,28 @@
   .tag { display:inline-block; font-size:11px; letter-spacing:1.5px; font-weight:700; color:#101113; background:var(--cyan); border-radius:4px; padding:2px 8px; margin-bottom:8px; }
   .btn { display:inline-block; background:var(--orange); color:#17120f; font-weight:700; text-decoration:none; padding:14px 26px; border-radius:6px; font-size:16px; }
   .btn:hover { background:#ff9768; }
-  section { margin-top:36px; }
+  section { margin-top:40px; scroll-margin-top:16px; }
   h2 { font-size:24px; letter-spacing:-.5px; border-bottom:1px solid var(--line); padding-bottom:8px; margin:0 0 12px; }
+  h3 { font-size:17px; margin:22px 0 4px; color:#fff; }
+  p { color:#dcdad5; }
   ol, ul { padding-left:22px; color:#dcdad5; }
   li { margin:7px 0; }
   .note { background:#16191d; border-left:3px solid var(--orange); padding:12px 16px; border-radius:6px; color:#dcdad5; }
   .small { font-size:13px; color:var(--muted); }
+  .toc { background:var(--panel); border:1px solid #303135; border-radius:10px; padding:16px 22px; margin-top:28px; }
+  .toc p { margin:0 0 6px; font-weight:700; color:#fff; }
+  .toc ol { columns:2; column-gap:30px; margin:0; }
+  .toc li { margin:3px 0; break-inside:avoid; }
+  .toc a { color:var(--cyan); text-decoration:none; }
+  .toc a:hover { text-decoration:underline; }
+  table { width:100%; border-collapse:collapse; margin:8px 0 4px; color:#dcdad5; }
+  th, td { text-align:left; padding:8px 10px; border-bottom:1px solid var(--line); vertical-align:top; }
+  th { color:#fff; font-size:14px; }
+  details { background:#16191d; border:1px solid #2a2c30; border-radius:8px; padding:10px 16px; margin:8px 0; }
+  summary { cursor:pointer; font-weight:700; color:#fff; }
+  details p, details ul { margin:8px 0 2px; }
+  .mail { color:var(--orange); font-weight:700; }
+  @media (max-width:640px) { .toc ol { columns:1; } }
 </style>
 </head>
 <body>
@@ -50,36 +67,196 @@
     <a class="btn" href="https://www.meta.com/s/8UjdXKUCV" rel="noopener">Get it on Meta Quest</a>
   </div>
 
-  <section>
+  <nav class="toc" aria-label="On this page">
+    <p>Help and support</p>
+    <ol>
+      <li><a href="#install">How to install</a></li>
+      <li><a href="#start">Getting started</a></li>
+      <li><a href="#rules">The rules</a></li>
+      <li><a href="#controls">Controls</a></li>
+      <li><a href="#online">Online play and voice chat</a></li>
+      <li><a href="#chips">Chips, wallet and chip packs</a></li>
+      <li><a href="#sports">The Sports Bar</a></li>
+      <li><a href="#safety">Safe play: mute, report, block</a></li>
+      <li><a href="#comfort">Comfort and accessibility</a></li>
+      <li><a href="#faq">FAQ</a></li>
+      <li><a href="#troubleshooting">Troubleshooting</a></li>
+      <li><a href="#data">Your data and deleting it</a></li>
+      <li><a href="#support">Contact support</a></li>
+      <li><a href="#legal">Legal</a></li>
+    </ol>
+  </nav>
+
+  <section id="install">
     <h2>How to install</h2>
     <ol>
       <li>Click <strong>Get it on Meta Quest</strong> on your phone or computer.</li>
       <li>Sign in with the same Meta account you use on your headset and accept the invite.</li>
       <li>Put on your Quest, open your <strong>Library</strong> and install <strong>21 Hold'em VR</strong>. You can also start the install from the Meta Horizon app on your phone.</li>
     </ol>
+    <p class="small">You need a Meta Quest headset (Quest 2 or newer) and an internet connection for online tables, the wallet and chip packs. Updates install through the Meta store like any other app.</p>
   </section>
 
-  <section>
-    <h2>What's inside</h2>
+  <section id="start">
+    <h2>Getting started</h2>
+    <ol>
+      <li>On first launch, read the <strong>BEFORE YOU PLAY</strong> notice and choose <strong>I AM 18+ AND AGREE</strong>.</li>
+      <li>Marv, the house robot, says hello. You can skip his welcome.</li>
+      <li>New to the game? Point at Marv, pull the trigger and choose <strong>TUTORIAL</strong>. You play a real practice hand while Marv coaches you line by line, with no turn timer.</li>
+      <li>On <strong>CHOOSE YOUR TABLE</strong>, pick <strong>BOT PRACTICE</strong> to play robots any time, or a stakes table (1/2, 5/10, 25/50) to play real people online.</li>
+    </ol>
+    <p>The full How to Play guide, rules, FAQ and hand examples are also in the game: point at Marv and pull the trigger.</p>
+  </section>
+
+  <section id="rules">
+    <h2>The rules</h2>
+    <p>Get as close to 21 as you can without going over, and win the pot.</p>
     <ul>
-      <li>Bot practice against a table of robots, any time.</li>
-      <li>Online tables with other players, signed in with your Meta account.</li>
-      <li>Physical play: grab cards and chips with your hands, no laser pointers needed at the table.</li>
-      <li>A full How to Play guide inside the game.</li>
+      <li><strong>Cards:</strong> everyone gets one private card that only they can see. Up to four shared cards are then dealt one at a time.</li>
+      <li><strong>Card values:</strong> number cards count their face value. J, Q and K count 10. An ace counts 11 or 1, whichever is better for you, and switches by itself.</li>
+      <li><strong>Each round</strong> has two steps: <strong>BETTING</strong>, then <strong>HIT or STAND</strong>. HIT takes the next shared card into your total. STAND locks your total for the rest of the hand. Your choice is secret.</li>
+      <li><strong>Betting is pot limit:</strong> a raise is at least the big blind and at most the pot. One raise each per round.</li>
+      <li><strong>Decisions are final:</strong> once you have checked, called or raised in a round, a later raise can only be called or folded.</li>
+      <li><strong>Showdown:</strong> each pot goes to the best total of 21 or less among the hands still in it. Equal totals split the pot. If every hand in a pot busts, the house keeps it.</li>
+      <li><strong>All in:</strong> you can win only what you matched from each player. Bigger bets form side pots.</li>
+      <li><strong>Timers:</strong> each turn lasts 20 seconds. If it runs out, the table checks (or folds if chips are owed), and takes HIT on HIT or STAND. Miss 3 hands in a row and you are removed from the table, with your chips returned to your wallet or bankroll.</li>
     </ul>
   </section>
 
-  <section>
-    <h2>Good to know</h2>
-    <p class="note">You need a Meta Quest headset (Quest 2 or newer). Chips in 21 Hold'em VR are virtual and for play only. They have no cash value and cannot be cashed out.</p>
-    <p class="small">Early access builds are updated often and may change. Read our <a href="../terms.html">terms of use</a> and <a href="../privacy.html">privacy policy</a> to see the rules and how the game uses your Meta account.</p>
+  <section id="controls">
+    <h2>Controls</h2>
+    <p>Your controllers are robot claws. Close the claw (grip or trigger) to grab cards and chips by touch, and open it to let go. Aim the controller beam at a button and pull the trigger to press it.</p>
+    <table>
+      <tr><th>To</th><th>In VR</th><th>Or point and pull the trigger</th></tr>
+      <tr><td>Call</td><td>Grab the call stack set out on your right and toss it onto the felt in front of you.</td><td>Point at the call chips.</td></tr>
+      <tr><td>Raise / all in</td><td>Move your claw along a column of your rack to light up chips, grab them and throw them onto the felt. Throw your whole stack to go all in.</td><td>Point at a chip in your rack.</td></tr>
+      <tr><td>Check</td><td>Make a fist and knock the felt in front of you. The glowing CHECK burst shows the spot.</td><td>Point at the CHECK burst.</td></tr>
+      <tr><td>Fold</td><td>Throw your card past your timer line.</td><td>Point at your card, then confirm FOLD.</td></tr>
+      <tr><td>Hit / stand</td><td>Press the HIT (card with a +) or STAND (open hand with a padlock) picture on the felt.</td><td>Point at it.</td></tr>
+      <tr><td>Break chips</td><td colspan="2">Light up a chip column and press B or Y to change those chips into the next size down.</td></tr>
+      <tr><td>Your menu</td><td colspan="2">Press the left menu button or click a thumbstick: MY STATS, SOUND, COMFORT, MIC, RE-BUY, LEAVE.</td></tr>
+      <tr><td>Recentre</td><td colspan="2">Hold the Meta button. No other button recentres.</td></tr>
+    </table>
+    <p class="small">The back wall has PLAYER STATS, CHIP PACKAGES, CREATOR'S CORNER, SPORTS BAR and LEAVE TABLE.</p>
   </section>
 
-  <section>
-    <h2>Join the community</h2>
-    <p>Meet other players, get build news first and report bugs in <b>#21-holdem-vr</b> on our Discord, or follow us on Facebook.</p>
-    <p><a class="btn" href="https://discord.gg/5GCfFpexYw" target="_blank" rel="noopener">Join the Discord</a> <a class="btn" href="https://www.facebook.com/profile.php?id=61576097674557" target="_blank" rel="noopener">Follow on Facebook</a></p>
-    <p class="small"><a href="../index.html">← Back to the Big Slick game lobby</a></p>
+  <section id="online">
+    <h2>Online play and voice chat</h2>
+    <ul>
+      <li>Online play uses your <strong>Meta account</strong>. There is no separate sign-up or password.</li>
+      <li>Stakes tables: <strong>1/2</strong> (buy-in 1,000), <strong>5/10</strong> (10,000) and <strong>25/50</strong> (25,000). Up to nine players, real people only.</li>
+      <li>New players get <strong>10,000 welcome chips</strong>, plus a <strong>DAILY BONUS</strong> of 2,500 chips.</li>
+      <li>Your buy-in comes from your wallet. When you leave, your stack goes back to it.</li>
+      <li><strong>Voice chat:</strong> just talk, and players at your table hear you from your robot. Turn your microphone on or off with <strong>MIC</strong> in your menu. Set other players' volume, or turn them all off, in SOUND, PLAYER VOICES. Voice is relayed live and is never recorded or stored.</li>
+      <li><strong>Your robot:</strong> build it in CREATOR'S CORNER on the back wall. Other players see it in your seat with your name above it.</li>
+      <li>A player shown as <strong>AWAY</strong> has taken their headset off or lost connection. Their turns time out as normal.</li>
+    </ul>
+  </section>
+
+  <section id="chips">
+    <h2>Chips, wallet and chip packs</h2>
+    <p class="note">Chips are virtual and for entertainment only. They have <strong>no cash value</strong> and cannot be cashed out, traded or transferred between players. No prizes are awarded.</p>
+    <table>
+      <tr><th>Chip pack</th><th>Chips</th><th>Price (USD)</th></tr>
+      <tr><td>STARTER STACK</td><td>10,000</td><td>$0.99</td></tr>
+      <tr><td>TABLE REFILL</td><td>40,000</td><td>$2.99</td></tr>
+      <tr><td>NIGHT SESSION</td><td>120,000</td><td>$7.99</td></tr>
+    </table>
+    <p class="small">Prices in the Meta store are shown in your local currency and may differ.</p>
+    <ul>
+      <li>Buy chip packs in the <strong>CHIP SHOP</strong> (CHIP PACKAGES on the back wall). Payment goes through Meta checkout.</li>
+      <li>Your chips are added once Meta confirms the purchase to our server. The game itself never adds purchased chips.</li>
+      <li>Your wallet belongs to your Meta account, so it follows you if you reinstall or change headsets.</li>
+      <li><strong>Refunds</strong> follow Meta's store refund policy. Request them through Meta.</li>
+      <li>Ran out at a table? Use <strong>RE-BUY</strong> in your menu to buy back in at the next hand.</li>
+    </ul>
+  </section>
+
+  <section id="sports">
+    <h2>The Sports Bar</h2>
+    <p>Choose SPORTS BAR on the back wall to watch robot sports on three channels: <strong>1 ROBOT RACING</strong>, <strong>2 ROBOT BOXING</strong> and <strong>3 WALL KICK</strong>. Each channel runs a new event every minute, and everyone watching sees the same event.</p>
+    <ol>
+      <li>Wait for <strong>BETTING OPEN</strong> (25 seconds).</li>
+      <li>Pick a competitor on the tiles under the TV. Each shows its odds and the share of bets on it.</li>
+      <li>Set your stake with - and + on the remote, then press <strong>PLACE BET</strong>. Up to five bets per event.</li>
+      <li>A winning bet pays your stake times the odds straight to your wallet.</li>
+    </ol>
+    <p class="small">Signed in, bets use your wallet chips. Results are decided on our server from a secret that is revealed only after betting closes, so nobody can know a result in advance. Odds always favour the house slightly. Same virtual chips as the tables: no cash value and no prizes.</p>
+  </section>
+
+  <section id="safety">
+    <h2>Safe play: mute, report, block</h2>
+    <p>Be respectful. No harassment, threats, hate speech, sexual talk, offensive names or cheating (sharing cards, colluding, outside programs or exploiting bugs). We may remove players, suspend online play or reset chip balances for breaking the rules.</p>
+    <p>Point at another player and pull the trigger to open their menu:</p>
+    <ul>
+      <li><strong>MUTE:</strong> stops hearing them while you stay at that table.</li>
+      <li><strong>REPORT:</strong> choose a reason (harassment, cheating, offensive name, other). We keep who, when and why so we can review it.</li>
+      <li><strong>BLOCK:</strong> they go silent at once and are never seated with you again. They are not told.</li>
+      <li><strong>UNBLOCK:</strong> changed your mind? Open their menu again and press UNBLOCK.</li>
+    </ul>
+    <p class="note">We do not record sessions, voices or players. If someone harasses you, record a video or take screenshots on your Quest (Meta button, then Camera) and email them to <a class="mail" href="mailto:support@bigslickgames.com?subject=21%20Hold'em%20VR%20player%20report">support@bigslickgames.com</a> with the time, the table and the player's name.</p>
+  </section>
+
+  <section id="comfort">
+    <h2>Comfort and accessibility</h2>
+    <p>Open your menu and choose <strong>COMFORT</strong>:</p>
+    <ul>
+      <li><strong>PRACTICE TURN:</strong> 20, 40 or 60 seconds a turn at practice tables (online tables stay at 20 seconds).</li>
+      <li><strong>REDUCE FLASHING:</strong> steadies lights, beams and flickers.</li>
+      <li><strong>TEXT SIZE:</strong> bigger name tags, tallies, captions and menus.</li>
+      <li><strong>VIBRATION:</strong> controller rumble on or off.</li>
+    </ul>
+    <p>Every throw has a point-and-trigger option, so you can play without throwing at all. <strong>SOUND</strong> sets band music, effects, guide voice and player voices separately. The game is played seated.</p>
+  </section>
+
+  <section id="faq">
+    <h2>FAQ</h2>
+    <details><summary>Can other players see my HIT or STAND?</summary><p>No. Only your total at the showdown shows what you did.</p></details>
+    <details><summary>What do the robot players know?</summary><p>Only what their seat can see: their own card, the shared cards and the bets. Never your card or your choices.</p></details>
+    <details><summary>Why did my chips fly back?</summary><p>It wasn't your turn, the chips didn't cover the call, or the raise was over the pot limit. The chip tally turns orange and shows the most you can bet.</p></details>
+    <details><summary>Why can't I check after someone raised?</summary><p>Decisions are final within a round. Once you have acted, a later raise can only be called or folded.</p></details>
+    <details><summary>Why was I removed from the table?</summary><p>You missed 3 hands in a row (the timer acted for you each time). Your chips went back to your wallet. Any action of your own resets the count.</p></details>
+    <details><summary>Do chips have any value?</summary><p>No. They are virtual, for play only: no cash value, no cash-out, no trading and no prizes.</p></details>
+    <details><summary>Do I need a separate account?</summary><p>No. The game uses your Meta account. Your wallet and stats are linked to it.</p></details>
+  </section>
+
+  <section id="troubleshooting">
+    <h2>Troubleshooting</h2>
+    <details><summary>My view is off-centre or my seat is in the wrong place</summary><p>Hold the Meta button on your right controller to recentre.</p></details>
+    <details><summary>I lost connection at an online table</summary><p>The game reconnects by itself and puts you back in your seat without buying in again. If it can't, the screen shows COULDN'T RECONNECT with RETRY and BACK TO TABLES. Check your headset's Wi-Fi and try again.</p></details>
+    <details><summary>I bought a chip pack but the chips haven't arrived</summary><p>Chips are added once Meta confirms the payment, which usually takes a few seconds. Keep the game open and online, then check your wallet line on CHOOSE YOUR TABLE. If they still haven't arrived, email us with your Meta username, the pack, and the date and time of purchase.</p></details>
+    <details><summary>I can't hear other players, or they can't hear me</summary><p>Check MIC in your menu is on, and SOUND, PLAYER VOICES isn't OFF. Make sure you haven't muted or blocked that player, and that the game has permission to use the microphone in your Quest settings (Privacy and safety, App permissions, Microphone).</p></details>
+    <details><summary>No sound at all</summary><p>Check the headset volume and SOUND in your menu. Sound pauses while the app is out of focus, for example while the Meta menu is open.</p></details>
+    <details><summary>The game is choppy or the frame rate drops</summary><p>Close other apps, restart the headset and make sure it's charged. Turning on REDUCE FLASHING can also help in a busy hall. Tell us your headset model if it keeps happening.</p></details>
+    <details><summary>I can't reach the chips or buttons</summary><p>Recentre with the Meta button, or use the controller beam: point at the call chips, your rack, the CHECK burst, your card or any button and pull the trigger.</p></details>
+  </section>
+
+  <section id="data">
+    <h2>Your data and deleting it</h2>
+    <p>We use your Meta user ID and display name to run online play, your wallet, stats, reports and blocks. We do not record voice or video. Full details are in our <a href="../privacy.html">privacy policy</a>.</p>
+    <p>To see, correct or delete your 21 Hold'em VR data (chip balance, chip history, stats and blocks), email <a class="mail" href="mailto:support@bigslickgames.com?subject=21%20Hold'em%20VR%20data%20request">support@bigslickgames.com</a> with your Meta username. Deleting your data permanently removes your virtual chips and stats.</p>
+  </section>
+
+  <section id="support">
+    <h2>Contact support</h2>
+    <p>Email <a class="mail" href="mailto:support@bigslickgames.com?subject=21%20Hold'em%20VR%20support">support@bigslickgames.com</a> for help, bugs, purchases, player reports or data requests.</p>
+    <p>To help us sort it out quickly, please include:</p>
+    <ul>
+      <li>your Meta username</li>
+      <li>what happened, and roughly the date and time</li>
+      <li>the table (practice or stakes) or the Sports Bar channel</li>
+      <li>screenshots or a video from your Quest, if you have them</li>
+    </ul>
+    <p>You can also report bugs and chat with other players in <b>#21-holdem-vr</b> on our Discord.</p>
+    <p><a class="btn" href="mailto:support@bigslickgames.com?subject=21%20Hold'em%20VR%20support">Email support</a> <a class="btn" href="https://discord.gg/5GCfFpexYw" target="_blank" rel="noopener">Join the Discord</a> <a class="btn" href="https://www.facebook.com/profile.php?id=61576097674557" target="_blank" rel="noopener">Follow on Facebook</a></p>
+  </section>
+
+  <section id="legal">
+    <h2>Legal</h2>
+    <p class="note">21 Hold'em VR is simulated gambling for adults aged 18 and over. Chips are virtual and for entertainment only: no cash value, no cash-out, no trading and no prizes. No real-money gambling is offered, and success here does not mean future success at real-money gambling.</p>
+    <p>Read our <a href="../terms.html">Terms of Use</a> and <a href="../privacy.html">Privacy Policy</a>. Chip pack refunds follow Meta's store policy. Early access builds are updated often and may change.</p>
+    <p class="small">Gambling a worry? Gambling Help Online: 1800 858 858 (Australia), <a href="https://www.gamblinghelponline.org.au" target="_blank" rel="noopener">gamblinghelponline.org.au</a></p>
+    <p class="small"><a href="../index.html">&larr; Back to the Big Slick game lobby</a></p>
   </section>
 </main>
 </body>
