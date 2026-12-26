@@ -42,6 +42,11 @@
   th { color:#fff; font-size:14px; }
   .small { font-size:13px; color:var(--muted); }
   .mail { color:var(--gold); font-weight:700; }
+  h3 { font-size:18px; margin:26px 0 6px; color:#fff; scroll-margin-top:16px; }
+  .toc { background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:12px 16px; line-height:2; }
+  .toc a { color:var(--cyan); text-decoration:none; }
+  .toc a:hover { text-decoration:underline; }
+  table { margin:8px 0 4px; }
   @media (max-width:760px) { .hero { grid-template-columns:1fr; } .poster { max-width:420px; margin:0 auto; } }
 </style>
 </head>
@@ -64,12 +69,105 @@
 
   <section>
     <h2>How it plays</h2>
+    <p><a href="#guide" style="color:var(--cyan)">Read the complete guide below</a>.</p>
     <div class="cards">
       <div class="card"><h3>Roll and move</h3><p>Throw real dice with your hands, then move your suit token around a 60-space board on a turntable you can spin for a closer look.</p></div>
       <div class="card"><h3>Buy the cards</h3><p>Land on a card and buy it, from 200 for a 2 up to 1,400 for an Ace. Pass, and it goes to auction for everyone.</p></div>
       <div class="card"><h3>Build your hand</h3><p>Only your best five-card poker hand counts, and the cards that make it glow. Pair, straight, full house, royal flush: the stronger the hand, the bigger the penalty.</p></div>
       <div class="card"><h3>Make them pay</h3><p>Rivals who land on your glowing cards pay your hand's penalty. Wilds, Mystery cards, bonuses, home-corner stakes and the House Shield keep every game swinging.</p></div>
     </div>
+  </section>
+
+  <section id="guide">
+    <h2>How to play: the complete guide</h2>
+    <nav class="toc" aria-label="Guide">
+      <a href="#g-goal">The goal</a> · <a href="#g-turn">Your turn</a> · <a href="#g-buy">Buying cards</a> · <a href="#g-hand">Your hand</a> ·
+      <a href="#g-pen">Penalties</a> · <a href="#g-wild">Wilds</a> · <a href="#g-mys">Mystery</a> · <a href="#g-bonus">Bonuses</a> ·
+      <a href="#g-stakes">Home corners and stakes</a> · <a href="#g-trade">Selling, trading and retiring</a> · <a href="#g-online">Online play</a> · <a href="#g-controls">Controls</a>
+    </nav>
+
+    <h3 id="g-goal">The goal</h3>
+    <p>Four players, one board lined with all 52 playing cards. Buy cards, build the best poker hand you can, and make your rivals pay when they land on the cards that make it. Run out of chips and you are out; the last player standing wins. Everyone starts the game with 5,000 chips, and each player has a suit: Spades, Hearts, Diamonds or Clubs, with a home corner of that suit.</p>
+
+    <h3 id="g-turn">Your turn</h3>
+    <ul>
+      <li>Pick up the dice and throw them, or press <b>ROLL DICE</b>.</li>
+      <li>Carry your token to the glowing space, or press <b>MOVE FOR ME</b>.</li>
+      <li>Doubles roll again, at most three rolls in a row.</li>
+      <li>Passing your own home corner pays 200 chips.</li>
+    </ul>
+
+    <h3 id="g-buy">Buying cards and auctions</h3>
+    <p>Land on a free card and it flips up in front of you: <b>BUY</b> it or <b>PASS</b>. A passed card goes to auction: every player still in the game may bid, opening at 50 and rising in steps of 50. <b>FOLD</b> drops out of the auction.</p>
+    <table>
+      <tr><th>Card</th><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td><td>8</td><td>9</td><td>10</td><td>J</td><td>Q</td><td>K</td><td>A</td></tr>
+      <tr><th>Price</th><td>200</td><td>300</td><td>400</td><td>500</td><td>600</td><td>700</td><td>800</td><td>900</td><td>1,000</td><td>1,100</td><td>1,200</td><td>1,300</td><td>1,400</td></tr>
+    </table>
+
+    <h3 id="g-hand">Your hand</h3>
+    <p>You keep every card you collect, but only your single best five-card poker hand counts, and it updates every time you gain or lose a card. Only the cards that <em>make</em> that hand glow on the board: your top card for high card, the two for a pair, the four for two pair, the three for three of a kind, the four for four of a kind, and all five for a straight or better. Kickers never count.</p>
+
+    <h3 id="g-pen">Penalties</h3>
+    <p>Land on a rival's glowing card and you pay their hand's penalty. Within each hand type it slides up with the ranks of the cards that make it, and a stronger type always charges more. Any other owned card charges 10% of its price (20 for a 2, 140 for an Ace).</p>
+    <table>
+      <tr><th>Owner's best hand</th><th>Penalty</th></tr>
+      <tr><td>High card</td><td>50 – 90</td></tr>
+      <tr><td>Pair</td><td>100 – 190</td></tr>
+      <tr><td>Two pair</td><td>200 – 390</td></tr>
+      <tr><td>Three of a kind</td><td>400 – 590</td></tr>
+      <tr><td>Straight</td><td>600 – 790</td></tr>
+      <tr><td>Flush</td><td>800 – 1,180</td></tr>
+      <tr><td>Full house</td><td>1,200 – 1,960</td></tr>
+      <tr><td>Four of a kind</td><td>2,000 – 2,950</td></tr>
+      <tr><td>Straight flush</td><td>3,000 – 4,900</td></tr>
+      <tr><td>Royal flush</td><td>5,000</td></tr>
+    </table>
+
+    <h3 id="g-wild">Wilds</h3>
+    <p>Land on a <b>WILD</b> space and you borrow the free card that makes your best hand (an Ace if you have no cards) for one full lap of the board. It keeps switching to whichever free card helps you most as your hand changes. Land on a wild again for a fresh lap. While you are borrowing a card, nobody can buy it.</p>
+
+    <h3 id="g-mys">Mystery spaces</h3>
+    <p>Land on <b>MYSTERY</b> and draw a card: collect 500, collect 100 from every player, pay 300, pay 500, roll again, a House Shield for two turns, go to your home corner, or a free bonus for your pocket.</p>
+
+    <h3 id="g-bonus">Bonuses</h3>
+    <p>Three bonus chips lie on the board at all times. Land exactly on one to put it in your pocket (you can hold three). On your turn, before rolling, use one from your menu; one a turn.</p>
+    <table>
+      <tr><th>Bonus</th><th>What it does</th></tr>
+      <tr><td>House Shield</td><td>For two of your turns: keep 100% of your penalties (backers get nothing) and no new stakes on your home corner.</td></tr>
+      <tr><td>Control Roll</td><td>Pick one die, roll the other.</td></tr>
+      <tr><td>Master Control</td><td>Pick both dice.</td></tr>
+      <tr><td>Super Roll</td><td>Roll three dice.</td></tr>
+      <tr><td>Mega Roll</td><td>Three dice, then roll again.</td></tr>
+    </table>
+
+    <h3 id="g-stakes">Home corners and stakes</h3>
+    <p>Land on a rival's home corner to take a 5% stake in them: you then receive 5% of every penalty they collect, up to 15% per rival. Land on your own home corner and every backer loses 5%. A House Shield blocks new stakes, and a knocked-out player's stakes vanish.</p>
+
+    <h3 id="g-trade">Selling, trading and retiring</h3>
+    <ul>
+      <li><b>Sell:</b> click any card of yours (on the board or in your row) and <b>SELL</b> it back to the bank for half what you paid. It goes back on the board for sale.</li>
+      <li><b>Trade:</b> on your turn, before rolling, press <b>TRADE</b> on your menu, pick a player, choose cards and chips from both sides and <b>OFFER</b>. Robots answer straight away; online players accept or decline (30 seconds). At least one card must change hands.</li>
+      <li><b>Debt:</b> if you can't pay, sell or trade to raise the chips. If you still can't, you are out: your chips go to whoever you owed and your cards go back to the board.</li>
+      <li><b>Retire:</b> <b>RETIRE</b> on your menu leaves the game at any time (you are asked to confirm).</li>
+    </ul>
+
+    <h3 id="g-online">Online play</h3>
+    <ul>
+      <li><b>Bot game:</b> you and three robots, free practice.</li>
+      <li><b>Friends table:</b> host a table and share its four-digit code; robots fill any empty seats. Free.</li>
+      <li><b>Stakes tables:</b> four real players and no robots, ever. The game starts by itself when four players are in, and leaving a stakes game retires you. Prizes are in the table below.</li>
+    </ul>
+
+    <h3 id="g-controls">Controls</h3>
+    <table>
+      <tr><th></th><th>Meta Quest</th><th>Desktop</th></tr>
+      <tr><td>Press a button or tile</td><td>Point and pull the trigger</td><td>Click</td></tr>
+      <tr><td>Dice and token</td><td>Reach and squeeze (grip or trigger), throw or carry</td><td>Click and drag</td></tr>
+      <tr><td>Spin the board</td><td>Left thumbstick left / right</td><td>Hold Q / E</td></tr>
+      <tr><td>Swing your token to you</td><td>Press the left thumbstick</td><td>R</td></tr>
+      <tr><td>Your menu</td><td>Left menu button (or Y)</td><td>Tab or M</td></tr>
+    </table>
+    <p class="small">The same guide is in the game: HOW TO PLAY in the lobby, and on your menu during play.</p>
   </section>
 
   <section>
@@ -93,7 +191,7 @@
     <ul>
       <li>Pick up and throw the dice, carry your token, and flip cards over in your hands.</li>
       <li>A championship arena with live scoreboards, hand-rank screens and arena lights.</li>
-      <li>Your menu is always one button away on the left controller.</li>
+      <li>Your menu is always one button away on the left controller: bonuses, your cards, trading, the guide and RETIRE.</li>
     </ul>
   </section>
 
