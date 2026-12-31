@@ -1,230 +1,235 @@
-<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Poker-Opoly VR: the board game of cards and fortune | Big Slick Games</title>
-<meta name="description" content="Poker-Opoly VR for Meta Quest: a four-player board game where you buy playing cards, build the best poker hand and make your rivals pay. Free single-player board game for Meta Quest; public release in preparation.">
-<meta name="theme-color" content="#0d0f14">
-<meta property="og:title" content="Poker-Opoly VR">
-<meta property="og:description" content="Buy the cards. Build the hand. Make them pay. A four-player VR board game for Meta Quest.">
-<meta property="og:image" content="https://bigslickgames.com/assets/poker-opoly/championship-poster.webp?v=1ad3d78">
-<style>
-  :root { color-scheme:dark; --bg:#0d0f14; --panel:#181b22; --text:#f5f3ef; --muted:#a9abb2; --gold:#eebd5c; --cyan:#46dcf5; --line:#2e323b; }
-  * { box-sizing:border-box; }
-  html { scroll-behavior:smooth; }
-  body { margin:0; background:radial-gradient(ellipse at top, #1d2233 0%, var(--bg) 60%); color:var(--text); font:16px/1.6 Arial, Helvetica, sans-serif; min-height:100vh; }
-  a { color:inherit; }
-  main { max-width:1040px; margin:0 auto; padding:36px 22px 64px; }
-  .back { color:var(--muted); text-decoration:none; font-size:14px; }
-  .back:hover { color:var(--gold); }
-  .hero { display:grid; grid-template-columns:minmax(0,1.35fr) minmax(0,1fr); gap:32px; align-items:center; margin:24px 0 10px; }
-  .poster { border-radius:14px; overflow:hidden; box-shadow:0 30px 80px rgba(0,0,0,.6), 0 0 0 1px rgba(238,189,92,.35); }
-  .poster img { display:block; width:100%; height:auto; aspect-ratio:16/9; }
-  .eyebrow { font-size:12px; letter-spacing:2px; font-weight:700; color:var(--gold); margin:0 0 6px; }
-  h1 { font-size:clamp(38px,5.5vw,60px); line-height:1.02; letter-spacing:-1.5px; margin:0 0 14px; }
-  .tagline { font-size:20px; color:#fff; font-weight:700; margin:0 0 12px; }
-  .lede { color:#cfd1d6; font-size:17px; margin:0 0 24px; }
-  .get { background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:20px 22px; }
-  .get p { margin:6px 0 0; color:var(--muted); }
-  .tag { display:inline-block; font-size:11px; letter-spacing:1.5px; font-weight:700; color:#0d0f14; background:var(--gold); border-radius:4px; padding:2px 8px; }
-  section { margin-top:44px; }
-  h2 { font-size:24px; letter-spacing:-.5px; border-bottom:1px solid var(--line); padding-bottom:8px; margin:0 0 14px; }
-  p, li { color:#dcdde1; }
-  ul, ol { padding-left:22px; }
-  li { margin:7px 0; }
-  .cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:14px; }
-  .card { background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:16px 18px; }
-  .card h3 { margin:0 0 6px; font-size:17px; color:var(--gold); }
-  .card p { margin:0; font-size:15px; }
-  table { width:100%; border-collapse:collapse; color:#dcdde1; }
-  th, td { text-align:left; padding:8px 10px; border-bottom:1px solid var(--line); }
-  th { color:#fff; font-size:14px; }
-  .small { font-size:13px; color:var(--muted); }
-  .mail { color:var(--gold); font-weight:700; }
-  .dl { display:inline-block; margin-top:6px; padding:12px 22px; border-radius:10px; background:#ff8a1f; color:#1a0c00; font-weight:700; text-decoration:none; }
-  .dl:hover { background:#ffa64d; }
-  h3 { font-size:18px; margin:26px 0 6px; color:#fff; scroll-margin-top:16px; }
-  .toc { background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:12px 16px; line-height:2; }
-  .toc a { color:var(--cyan); text-decoration:none; }
-  .toc a:hover { text-decoration:underline; }
-  table { margin:8px 0 4px; }
-  @media (max-width:760px) { .hero { grid-template-columns:1fr; } .poster { max-width:100%; margin:0 auto; } }
-  .hero .poster { box-shadow:0 22px 70px #080613,0 0 0 1px #7d6fbd66; }
-  .get .tag { background:#a99aff;color:#121021; }
-  .get .dl { background:#a99aff;color:#121021; }
-  .gallery { display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px; }
-  .gallery figure,.guide-figure { margin:0;background:var(--panel);border:1px solid var(--line);border-radius:10px;overflow:hidden; }
-  .gallery img,.guide-figure img { display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover; }
-  figcaption { padding:11px 14px;color:var(--muted);font-size:14px; }
-  .guide-figure { margin:14px 0 20px;max-width:650px; }
-  .guide-figure img { object-fit:contain;background:#10111a; }
-  .table-scroll { overflow-x:auto; }
-  .status-note { border-left:3px solid #a99aff;padding:12px 15px;background:#191827;border-radius:5px; }
-  .card h3 { color:#a99aff; }
-  @media(max-width:580px){.gallery{grid-template-columns:1fr}.gallery img{object-fit:contain}.table-scroll table{min-width:590px}main{padding:24px 16px 50px}.hero{gap:20px}.get{padding:16px}.guide-figure{margin:12px 0 18px}}
-</style>
-<meta name="bsg-template-version" content="1"><link rel="stylesheet" href="../assets/bsg-template.css?v=c8a443b">
-</head>
-<body class="bsg-template bsg-product">
-<main>
-<div class="bsg-sitebar"><a class="bsg-brand" href="../index.html"><img src="../assets/bsg-logo-center.png" alt=""><span>BIG SLICK GAMES<small>GAMES &amp; APPS</small></span></a><nav class="bsg-nav" aria-label="BSG site navigation"><a href="../index.html#games">Games</a><a href="../contact.html">Support</a><a href="../privacy.html">Privacy</a></nav></div>
-  <a class="back" href="../">&larr; Big Slick Games</a>
-  <div class="hero">
-    <div class="poster"><img src="../assets/poker-opoly/championship-poster.webp?v=1ad3d78" alt="Poker-Opoly VR World Championship poster: the card board under arena lights"></div>
-    <div>
-      <p class="eyebrow">RELEASE CANDIDATE &bull; META QUEST</p>
-      <h1>Poker-Opoly VR</h1>
-      <p class="tagline">Buy the cards. Build the hand. Make them pay.</p>
-      <p class="lede">A four-player board game in virtual reality. Instead of property, the board is lined with all 52 playing cards. Buy them, build the best poker hand you can, and every rival who lands on the cards that make your hand pays up. The last player standing wins.</p>
-      <div class="get">
-        <span class="tag">PRIVATE RELEASE CANDIDATE</span>
-        <p>The first public release is being prepared for Meta Quest. Play a free single-player championship against three robot opponents using 5,000 house chips. Public store availability will be announced once the app is approved and released.</p>
-        <p><a class="dl" href="#guide">Explore the illustrated rules</a></p>
-      </div>
-    </div>
-  </div>
-
-  <section>
-    <h2>How it plays</h2>
-    <p><a href="#guide" style="color:var(--cyan)">Read the complete guide below</a>.</p>
-    <div class="cards">
-      <div class="card"><h3>Roll and move</h3><p>Throw real dice with your hands, then move your suit token around a 60-space board on a turntable you can spin for a closer look.</p></div>
-      <div class="card"><h3>Buy the cards</h3><p>Land on a card and buy it, from 200 for a 2 up to 1,400 for an Ace. Pass, and it goes to auction for everyone.</p></div>
-      <div class="card"><h3>Build your hand</h3><p>Only your best five-card poker hand counts, and the cards that make it glow. Pair, straight, full house, royal flush: the stronger the hand, the bigger the penalty.</p></div>
-      <div class="card"><h3>Make them pay</h3><p>Rivals who land on your glowing cards pay your hand's penalty. Wilds, Mystery cards, bonuses, home-corner stakes and the House Shield keep every game swinging.</p></div>
-    </div>
-  </section>
-
-  <section aria-labelledby="experience-title">
-    <h2 id="experience-title">Welcome to the World Championship</h2>
-    <p>Four seats, one championship table. The broadcast-style arena, dramatic ownership beams, animated announcements and approachable practice mode bring the game to life.</p>
-    <div class="gallery">
-      <figure><img src="../assets/poker-opoly/championship.jpg" alt="Original cinematic artwork of the World Championship arena" loading="lazy"><figcaption>The final-table experience</figcaption></figure>
-      <figure><img src="../assets/poker-opoly/bot-practice.jpg" alt="Original cinematic artwork of the robot opponents" loading="lazy"><figcaption>Free house-chip practice against three robots</figcaption></figure>
-    </div>
-  </section>
-
-  <section id="guide">
-    <h2>How to play: the complete guide</h2>
-    <nav class="toc" aria-label="Guide">
-      <a href="#g-goal">The goal</a> · <a href="#g-turn">Your turn</a> · <a href="#g-buy">Buying cards</a> · <a href="#g-hand">Your hand</a> ·
-      <a href="#g-pen">Penalties</a> · <a href="#g-wild">Wilds</a> · <a href="#g-mys">Mystery</a> · <a href="#g-bonus">Bonuses</a> &bull; <a href="#g-rp">Roll Points</a> ·
-      <a href="#g-stakes">Home corners and stakes</a> · <a href="#g-trade">Selling, trading and retiring</a> · <a href="#g-online">Play mode</a> · <a href="#g-controls">Controls</a> &bull; <a href="#g-fan">Card fan</a>
-    </nav>
-
-    <h3 id="g-goal">The goal</h3>
-    <p>Four players, one board lined with all 52 playing cards. Buy cards, build the best poker hand you can, and make your rivals pay when they land on the cards that make it. Run out of chips and you are out; the last player standing wins. Practice players start the game with 5,000 house chips, and each player has a suit: Spades, Hearts, Diamonds or Clubs, with a home corner of that suit. The 60-space board contains 52 cards shuffled into new positions each game, four home corners, two Wilds and two Mystery spaces.</p>
-
-    <h3 id="g-turn">Your turn</h3>
-    <figure class="guide-figure"><img src="../assets/poker-opoly/board.jpg" alt="Actual championship board and its card spaces" loading="lazy"><figcaption>Actual championship board and its card spaces</figcaption></figure>
-    <ul>
-      <li>Pick up the dice and throw them, or press <b>ROLL DICE</b>.</li>
-      <li>Carry your token to the glowing space, or press <b>MOVE FOR ME</b>.</li>
-      <li>Doubles roll again, at most three rolls in a row.</li>
-      <li>Passing your own home corner pays 200 chips.</li>
-    </ul>
-
-    <h3 id="g-buy">Buying cards and auctions</h3>
-    <figure class="guide-figure"><img src="../assets/poker-opoly/buy.jpg" alt="The in-game deed, with Buy and Pass" loading="lazy"><figcaption>The in-game deed, with Buy and Pass</figcaption></figure>
-    <p>Land on a free card and it flips up in front of you: <b>BUY</b> it or <b>PASS</b>. A passed card goes to auction: every player still in the game may bid, opening at 50 and rising in steps of 50. <b>FOLD</b> drops out of the auction.</p>
-    <div class="table-scroll"><table>
-      <tr><th>Card</th><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td><td>8</td><td>9</td><td>10</td><td>J</td><td>Q</td><td>K</td><td>A</td></tr>
-      <tr><th>Price</th><td>200</td><td>300</td><td>400</td><td>500</td><td>600</td><td>700</td><td>800</td><td>900</td><td>1,000</td><td>1,100</td><td>1,200</td><td>1,300</td><td>1,400</td></tr>
-    </table></div>
-
-    <h3 id="g-hand">Your hand</h3>
-    <figure class="guide-figure"><img src="../assets/poker-opoly/score.jpg" alt="Live scoreboard showing best hands and penalty amounts" loading="lazy"><figcaption>Live scoreboard showing best hands and penalty amounts</figcaption></figure>
-    <p>You keep every card you collect, but only your single best five-card poker hand counts, and it updates every time you gain or lose a card. Only the cards that <em>make</em> that hand glow on the board: your top card for high card, the two for a pair, the four for two pair, the three for three of a kind, the four for four of a kind, and all five for a straight or better. Kickers never count.</p>
-
-    <h3 id="g-pen">Penalties</h3>
-    <p>Land on a rival's glowing card and you pay their hand's penalty. Within each hand type it slides up with the ranks of the cards that make it, and a stronger type always charges more. Any other owned card charges 10% of its price (20 for a 2, 140 for an Ace).</p>
-    <table>
-      <tr><th>Owner's best hand</th><th>Penalty</th></tr>
-      <tr><td>High card</td><td>50 – 90</td></tr>
-      <tr><td>Pair</td><td>100 – 190</td></tr>
-      <tr><td>Two pair</td><td>200 – 390</td></tr>
-      <tr><td>Three of a kind</td><td>400 – 590</td></tr>
-      <tr><td>Straight</td><td>600 – 790</td></tr>
-      <tr><td>Flush</td><td>800 – 1,180</td></tr>
-      <tr><td>Full house</td><td>1,200 – 1,960</td></tr>
-      <tr><td>Four of a kind</td><td>2,000 – 2,950</td></tr>
-      <tr><td>Straight flush</td><td>3,000 – 4,900</td></tr>
-      <tr><td>Royal flush</td><td>5,000</td></tr>
-    </table>
-
-    <h3 id="g-wild">Wilds</h3>
-    <figure class="guide-figure"><img src="../assets/poker-opoly/wild.jpg" alt="An in-game Wild card event" loading="lazy"><figcaption>An in-game Wild card event</figcaption></figure>
-    <p>Land on a <b>WILD</b> space and you borrow the free card that makes your best hand (an Ace if you have no cards) for one full lap of the board. It keeps switching to whichever free card helps you most as your hand changes. Land on a wild again for a fresh lap. While you are borrowing a card, nobody can buy it.</p>
-
-    <h3 id="g-mys">Mystery spaces</h3>
-    <p>Land on <b>MYSTERY</b> and draw a card: collect 500, collect 100 from every player, pay 300, pay 500, roll again, a House Shield for two turns, go to your home corner, or a free bonus for your pocket.</p>
-
-    <h3 id="g-bonus">Bonuses</h3>
-    <figure class="guide-figure"><img src="../assets/poker-opoly/bonus.jpg" alt="The virtual bonus pocket on your wrist menu" loading="lazy"><figcaption>The virtual bonus pocket on your wrist menu</figcaption></figure>
-    <p>Three bonus chips lie on the board at all times. Land exactly on one to put it in your pocket (you can hold three). On your turn, before rolling, use one from your menu; one a turn.</p>
-    <table>
-      <tr><th>Bonus</th><th>What it does</th></tr>
-      <tr><td>House Shield</td><td>For two of your turns: keep 100% of your penalties (backers get nothing) and no new stakes on your home corner.</td></tr>
-      <tr><td>Control Roll</td><td>Pick one die, roll the other.</td></tr>
-      <tr><td>Master Control</td><td>Pick both dice.</td></tr>
-      <tr><td>Super Roll</td><td>Roll three dice.</td></tr>
-      <tr><td>Mega Roll</td><td>Three dice, then roll again.</td></tr>
-    </table>
-
-    <h3 id="g-rp">Roll Points (RP)</h3>
-    <figure class="guide-figure"><img src="../assets/poker-opoly/rp.jpg" alt="The Roll Points shop" loading="lazy"><figcaption>The Roll Points shop</figcaption></figure>
-    <p>Every roll banks its dice total in RP. Before rolling, buy a random bonus for 30 points, Control or Super Roll for 45, House Shield for 60, Master or Mega Roll for 90, or Wild for 120. Buying is not the same as using your one bonus per turn.</p>
-    <h3 id="g-stakes">Home corners and stakes</h3>
-    <p>Land on a rival's home corner to take a 5% stake in them: you then receive 5% of every penalty they collect, up to 15% per rival. Land on your own home corner and every backer loses 5%. A House Shield blocks new stakes, and a knocked-out player's stakes vanish.</p>
-
-    <h3 id="g-trade">Selling, trading and retiring</h3>
-    <figure class="guide-figure"><img src="../assets/poker-opoly/trade.jpg" alt="A card-and-chip trade offer" loading="lazy"><figcaption>A card-and-chip trade offer</figcaption></figure>
-    <ul>
-      <li><b>Sell:</b> click any card of yours (on the board or in your row) and <b>SELL</b> it back to the bank for half what you paid. It goes back on the board for sale.</li>
-      <li><b>Trade:</b> on your turn, before rolling, press <b>TRADE</b> on your menu, pick a player, choose cards and chips from both sides and <b>OFFER</b>. Robot opponents respond to trade offers. At least one card must change hands.</li>
-      <li><b>Debt:</b> if you can't pay, sell or trade to raise the chips. If you still can't settle the debt, you are out: your chips go to whoever you owed and your cards go back to the board.</li>
-      <li><b>Retire:</b> <b>RETIRE</b> on your menu leaves the game at any time (you are asked to confirm).</li>
-    </ul>
-
-    <h3 id="g-online">Play mode</h3><ul><li><b>Free single-player:</b> you and three robot opponents at one championship table, starting with 5,000 house chips.</li><li><b>Online play:</b> planned for a future update. Not included in the first release.</li></ul>
-
-    <h3 id="g-controls">Controls</h3>
-    <figure class="guide-figure"><img src="../assets/poker-opoly/menu.jpg" alt="The wrist-mounted guide and controls" loading="lazy"><figcaption>The wrist-mounted guide and controls</figcaption></figure>
-    <table>
-      <tr><th></th><th>Meta Quest</th><th>Desktop</th></tr>
-      <tr><td>Press a button or tile</td><td>Point and pull the trigger</td><td>Click</td></tr>
-      <tr><td>Dice and token</td><td>Reach and squeeze (grip or trigger), throw or carry</td><td>Click and drag</td></tr>
-      <tr><td>Spin the board</td><td>Left thumbstick left / right</td><td>Hold Q / E</td></tr>
-      <tr><td>Swing your token to you</td><td>Press the left thumbstick</td><td>R</td></tr>
-      <tr><td>Your menu</td><td>Left menu button (or Y)</td><td>Tab or M</td></tr>
-      <tr><td>Cycle collected cards</td><td>Right thumbstick left / right</td><td>Left / Right arrows</td></tr>
-    </table>
-    <h3 id="g-fan">Your card fan and settings</h3>
-    <figure class="guide-figure"><img src="../assets/poker-opoly/fan.jpg" alt="The recessed interactive card fan" loading="lazy"><figcaption>The recessed interactive card fan</figcaption></figure>
-    <p>Cycle your complete card collection with the right stick. Tap a card to raise and pin it while other cards cycle, then tap again to return it. Open the wrist menu manually when you need it. Rearrange visible cards. The left wrist menu includes audio, vibration, player-figure and board rotation settings. Live voice chat is not implemented.</p>
-    <p class="small">The same illustrated guide is in the game: HOW TO PLAY in the lobby, and on your wrist menu during play.</p>
-  </section>
-
-  <section>
-    <h2>Free to play on Meta Quest</h2><p>One championship table, one human player and three robot opponents. Learn the board, collect cards and outlast your rivals using 5,000 free house chips. Play does not require a paid chip wallet.</p><p class="status-note">Intended for adults. All chips are fictional, non-redeemable game currency. No real-money wagering, prizes, redemption or cash-out. Online play, wallet purchases and prize-chip rankings are not included in the first release.</p>
-  </section>
-
-  <section>
-    <h2>Made for VR</h2>
-    <ul>
-      <li>Pick up and throw the dice, carry your token, and flip cards over in your hands.</li>
-      <li>A championship arena with live scoreboards, hand-rank screens and arena lights.</li>
-      <li>Your menu is always one button away on the left controller: bonuses, your cards, trading, the guide and RETIRE.</li>
-    </ul>
-  </section>
-
-  <section>
-    <h2>Contact</h2>
-    <p>Questions or ideas? Email <a class="mail" href="mailto:bigslickgames@gmail.com">bigslickgames@gmail.com</a>. <a class="mail" href="./poker-opoly-privacy.html">Poker-Opoly VR Privacy Policy</a>.</p>
-    <p class="small">&copy; Big Slick Games Pty Ltd. Poker-Opoly VR is an original game by Big Slick Games.</p>
-  </section>
-<div class="bsg-sitefoot"><span>Big Slick Games</span><a href="../contact.html">Support</a><a href="../privacy.html">Privacy</a><a href="../terms.html">Terms</a></div>
-</main>
-</body>
-</html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Poker-Opoly VR: the board game of cards and fortune | Big Slick Games</title>
+<meta name="description" content="Poker-Opoly VR for Meta Quest: a four-player board game where you buy playing cards, build the best poker hand and make your rivals pay. Free single-player board game for Meta Quest; public release in preparation.">
+<meta name="theme-color" content="#0d0f14">
+<meta property="og:title" content="Poker-Opoly VR">
+<meta property="og:description" content="Buy the cards. Build the hand. Make them pay. A four-player VR board game for Meta Quest.">
+<meta property="og:image" content="https://bigslickgames.com/assets/poker-opoly/championship-poster.webp?v=1ad3d78">
+<style>
+  :root { color-scheme:dark; --bg:#0d0f14; --panel:#181b22; --text:#f5f3ef; --muted:#a9abb2; --gold:#eebd5c; --cyan:#46dcf5; --line:#2e323b; }
+  * { box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  body { margin:0; background:radial-gradient(ellipse at top, #1d2233 0%, var(--bg) 60%); color:var(--text); font:16px/1.6 Arial, Helvetica, sans-serif; min-height:100vh; }
+  a { color:inherit; }
+  main { max-width:1040px; margin:0 auto; padding:36px 22px 64px; }
+  .back { color:var(--muted); text-decoration:none; font-size:14px; }
+  .back:hover { color:var(--gold); }
+  .hero { display:grid; grid-template-columns:minmax(0,1.35fr) minmax(0,1fr); gap:32px; align-items:center; margin:24px 0 10px; }
+  .poster { border-radius:14px; overflow:hidden; box-shadow:0 30px 80px rgba(0,0,0,.6), 0 0 0 1px rgba(238,189,92,.35); }
+  .poster img { display:block; width:100%; height:auto; aspect-ratio:16/9; }
+  .eyebrow { font-size:12px; letter-spacing:2px; font-weight:700; color:var(--gold); margin:0 0 6px; }
+  h1 { font-size:clamp(38px,5.5vw,60px); line-height:1.02; letter-spacing:-1.5px; margin:0 0 14px; }
+  .tagline { font-size:20px; color:#fff; font-weight:700; margin:0 0 12px; }
+  .lede { color:#cfd1d6; font-size:17px; margin:0 0 24px; }
+  .get { background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:20px 22px; }
+  .get p { margin:6px 0 0; color:var(--muted); }
+  .tag { display:inline-block; font-size:11px; letter-spacing:1.5px; font-weight:700; color:#0d0f14; background:var(--gold); border-radius:4px; padding:2px 8px; }
+  section { margin-top:44px; }
+  h2 { font-size:24px; letter-spacing:-.5px; border-bottom:1px solid var(--line); padding-bottom:8px; margin:0 0 14px; }
+  p, li { color:#dcdde1; }
+  ul, ol { padding-left:22px; }
+  li { margin:7px 0; }
+  .cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:14px; }
+  .card { background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:16px 18px; }
+  .card h3 { margin:0 0 6px; font-size:17px; color:var(--gold); }
+  .card p { margin:0; font-size:15px; }
+  table { width:100%; border-collapse:collapse; color:#dcdde1; }
+  th, td { text-align:left; padding:8px 10px; border-bottom:1px solid var(--line); }
+  th { color:#fff; font-size:14px; }
+  .small { font-size:13px; color:var(--muted); }
+  .mail { color:var(--gold); font-weight:700; }
+  .dl { display:inline-block; margin-top:6px; padding:12px 22px; border-radius:10px; background:#ff8a1f; color:#1a0c00; font-weight:700; text-decoration:none; }
+  .dl:hover { background:#ffa64d; }
+  h3 { font-size:18px; margin:26px 0 6px; color:#fff; scroll-margin-top:16px; }
+  .toc { background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:12px 16px; line-height:2; }
+  .toc a { color:var(--cyan); text-decoration:none; }
+  .toc a:hover { text-decoration:underline; }
+  table { margin:8px 0 4px; }
+  @media (max-width:760px) { .hero { grid-template-columns:1fr; } .poster { max-width:100%; margin:0 auto; } }
+  .hero .poster { box-shadow:0 22px 70px #080613,0 0 0 1px #7d6fbd66; }
+  .get .tag { background:#a99aff;color:#121021; }
+  .get .dl { background:#a99aff;color:#121021; }
+  .gallery { display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px; }
+  .gallery figure,.guide-figure { margin:0;background:var(--panel);border:1px solid var(--line);border-radius:10px;overflow:hidden; }
+  .gallery img,.guide-figure img { display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover; }
+  figcaption { padding:11px 14px;color:var(--muted);font-size:14px; }
+  .guide-figure { margin:14px 0 20px;max-width:650px; }
+  .guide-figure img { object-fit:contain;background:#10111a; }
+  .table-scroll { overflow-x:auto; }
+  .status-note { border-left:3px solid #a99aff;padding:12px 15px;background:#191827;border-radius:5px; }
+  .card h3 { color:#a99aff; }
+  @media(max-width:580px){.gallery{grid-template-columns:1fr}.gallery img{object-fit:contain}.table-scroll table{min-width:590px}main{padding:24px 16px 50px}.hero{gap:20px}.get{padding:16px}.guide-figure{margin:12px 0 18px}}
+</style>
+<meta name="bsg-template-version" content="1"><link rel="stylesheet" href="../assets/bsg-template.css?v=c8a443b">
+</head>
+<body class="bsg-template bsg-product">
+<main>
+<div class="bsg-sitebar"><a class="bsg-brand" href="../index.html"><img src="../assets/bsg-logo-center.png" alt=""><span>BIG SLICK GAMES<small>GAMES &amp; APPS</small></span></a><nav class="bsg-nav" aria-label="BSG site navigation"><a href="../index.html#games">Games</a><a href="../contact.html">Support</a><a href="../privacy.html">Privacy</a></nav></div>
+  <a class="back" href="../">&larr; Big Slick Games</a>
+  <div class="hero">
+    <div class="poster"><img src="../assets/poker-opoly/championship-poster.webp?v=1ad3d78" alt="Poker-Opoly VR World Championship poster: the card board under arena lights"></div>
+    <div>
+      <p class="eyebrow">RELEASE CANDIDATE &bull; META QUEST</p>
+      <h1>Poker-Opoly VR</h1>
+      <p class="tagline">Buy the cards. Build the hand. Make them pay.</p>
+      <p class="lede">A four-player board game in virtual reality. Instead of property, the board is lined with all 52 playing cards. Buy them, build the best poker hand you can, and every rival who lands on the cards that make your hand pays up. The last player standing wins.</p>
+      <div class="get">
+        <span class="tag">PRIVATE RELEASE CANDIDATE</span>
+        <p>The first public release is being prepared for Meta Quest. Play a free single-player championship against three robot opponents using 5,000 house chips. Public store availability will be announced once the app is approved and released.</p>
+        <p><a class="dl" href="#guide">Explore the illustrated rules</a></p>
+      </div>
+    </div>
+  </div>
+
+  <section>
+    <h2>How it plays</h2>
+    <p><a href="#guide" style="color:var(--cyan)">Read the complete guide below</a>.</p>
+    <div class="cards">
+      <div class="card"><h3>Roll and move</h3><p>Throw real dice with your hands, then move your suit token around a 60-space board on a turntable you can spin for a closer look.</p></div>
+      <div class="card"><h3>Buy the cards</h3><p>Land on a card and buy it, from 200 for a 2 up to 1,400 for an Ace. Pass, and it goes to auction for everyone.</p></div>
+      <div class="card"><h3>Build your hand</h3><p>Only your best five-card poker hand counts, and the cards that make it glow. Pair, straight, full house, royal flush: the stronger the hand, the bigger the penalty.</p></div>
+      <div class="card"><h3>Make them pay</h3><p>Rivals who land on your glowing cards pay your hand's penalty. Wilds, Mystery cards, the rare Joker Roll, bonuses, home-corner stakes and the House Shield keep every game swinging.</p></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="experience-title">
+    <h2 id="experience-title">Welcome to the World Championship</h2>
+    <p>Four seats, one championship table. The broadcast-style arena, dramatic ownership beams, animated announcements and approachable practice mode bring the game to life.</p>
+    <div class="gallery">
+      <figure><img src="../assets/poker-opoly/championship.jpg" alt="Original cinematic artwork of the World Championship arena" loading="lazy"><figcaption>The final-table experience</figcaption></figure>
+      <figure><img src="../assets/poker-opoly/bot-practice.jpg" alt="Original cinematic artwork of the robot opponents" loading="lazy"><figcaption>Free house-chip practice against three robots</figcaption></figure>
+    </div>
+  </section>
+
+  <section id="guide">
+    <h2>How to play: the complete guide</h2>
+    <nav class="toc" aria-label="Guide">
+      <a href="#g-goal">The goal</a> · <a href="#g-turn">Your turn</a> · <a href="#g-buy">Buying cards</a> · <a href="#g-hand">Your hand</a> ·
+      <a href="#g-pen">Penalties</a> · <a href="#g-wild">Wilds</a> · <a href="#g-mys">Mystery</a> · <a href="#g-bonus">Bonuses</a> &bull; <a href="#g-rp">Roll Points</a> &bull; <a href="#g-joker">Joker Roll</a> ·
+      <a href="#g-stakes">Home corners and stakes</a> · <a href="#g-trade">Selling, trading and retiring</a> · <a href="#g-online">Play mode</a> · <a href="#g-controls">Controls</a> &bull; <a href="#g-fan">Card fan</a>
+    </nav>
+
+    <h3 id="g-goal">The goal</h3>
+    <p>Four players, one board lined with all 52 playing cards. Buy cards, build the best poker hand you can, and make your rivals pay when they land on the cards that make it. Run out of chips and you are out; the last player standing wins. Practice players start the game with 5,000 house chips, and each player has a suit: Spades, Hearts, Diamonds or Clubs, with a home corner of that suit. The 60-space board contains 52 cards shuffled into new positions each game, four home corners, two Wilds and two Mystery spaces.</p>
+
+    <h3 id="g-turn">Your turn</h3>
+    <figure class="guide-figure"><img src="../assets/poker-opoly/board.jpg" alt="Actual championship board and its card spaces" loading="lazy"><figcaption>Actual championship board and its card spaces</figcaption></figure>
+    <ul>
+      <li>Pick up the dice and throw them, or press <b>ROLL DICE</b>.</li>
+      <li>Carry your token to the glowing space, or press <b>MOVE FOR ME</b>.</li>
+      <li>Doubles roll again, at most three rolls in a row.</li>
+      <li>Passing your own home corner pays 200 chips.</li>
+    </ul>
+
+    <h3 id="g-buy">Buying cards and auctions</h3>
+    <figure class="guide-figure"><img src="../assets/poker-opoly/buy.jpg" alt="The in-game deed, with Buy and Pass" loading="lazy"><figcaption>The in-game deed, with Buy and Pass</figcaption></figure>
+    <p>Land on a free card and it flips up in front of you: <b>BUY</b> it or <b>PASS</b>. A passed card goes to auction: every player still in the game may bid, opening at 50 and rising in steps of 50. <b>FOLD</b> drops out of the auction.</p>
+    <div class="table-scroll"><table>
+      <tr><th>Card</th><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td><td>8</td><td>9</td><td>10</td><td>J</td><td>Q</td><td>K</td><td>A</td></tr>
+      <tr><th>Price</th><td>200</td><td>300</td><td>400</td><td>500</td><td>600</td><td>700</td><td>800</td><td>900</td><td>1,000</td><td>1,100</td><td>1,200</td><td>1,300</td><td>1,400</td></tr>
+    </table></div>
+
+    <h3 id="g-hand">Your hand</h3>
+    <figure class="guide-figure"><img src="../assets/poker-opoly/score.jpg" alt="Live scoreboard showing best hands and penalty amounts" loading="lazy"><figcaption>Live scoreboard showing best hands and penalty amounts</figcaption></figure>
+    <p>You keep every card you collect, but only your single best five-card poker hand counts, and it updates every time you gain or lose a card. Only the cards that <em>make</em> that hand glow on the board: your top card for high card, the two for a pair, the four for two pair, the three for three of a kind, the four for four of a kind, and all five for a straight or better. Kickers never count.</p>
+
+    <h3 id="g-pen">Penalties</h3>
+    <p>Land on a rival's glowing card and you pay their hand's penalty. Within each hand type it slides up with the ranks of the cards that make it, and a stronger type always charges more. Any other owned card charges 10% of its price (20 for a 2, 140 for an Ace).</p>
+    <table>
+      <tr><th>Owner's best hand</th><th>Penalty</th></tr>
+      <tr><td>High card</td><td>50 – 90</td></tr>
+      <tr><td>Pair</td><td>100 – 190</td></tr>
+      <tr><td>Two pair</td><td>200 – 390</td></tr>
+      <tr><td>Three of a kind</td><td>400 – 590</td></tr>
+      <tr><td>Straight</td><td>600 – 790</td></tr>
+      <tr><td>Flush</td><td>800 – 1,180</td></tr>
+      <tr><td>Full house</td><td>1,200 – 1,960</td></tr>
+      <tr><td>Four of a kind</td><td>2,000 – 2,950</td></tr>
+      <tr><td>Straight flush</td><td>3,000 – 4,900</td></tr>
+      <tr><td>Royal flush</td><td>5,000</td></tr>
+    </table>
+
+    <h3 id="g-wild">Wilds</h3>
+    <figure class="guide-figure"><img src="../assets/poker-opoly/wild.jpg" alt="An in-game Wild card event" loading="lazy"><figcaption>An in-game Wild card event</figcaption></figure>
+    <p>Land on a <b>WILD</b> space and you borrow the free card that makes your best hand (an Ace if you have no cards) for one full lap of the board. It keeps switching to whichever free card helps you most as your hand changes. Land on a wild again for a fresh lap. While you are borrowing a card, nobody can buy it. After one full lap, the borrowed card returns to the board and may be borrowed by another player. Cards you purchased remain yours.</p>
+
+    <h3 id="g-mys">Mystery spaces</h3>
+    <p>Land on <b>MYSTERY</b> and draw a card: collect 500, collect 100 from every player, pay 300, pay 500, roll again, a House Shield for two turns, go to your home corner, or a free bonus for your pocket.</p>
+
+    <h3 id="g-bonus">Bonuses</h3>
+    <figure class="guide-figure"><img src="../assets/poker-opoly/bonus.jpg" alt="The virtual bonus pocket on your wrist menu" loading="lazy"><figcaption>The virtual bonus pocket on your wrist menu</figcaption></figure>
+    <p>Three bonus chips lie on the board at all times. Land exactly on one to put it in your pocket (you can hold three). On your turn, before rolling, use one from your menu; one a turn.</p>
+    <table>
+      <tr><th>Bonus</th><th>What it does</th></tr>
+      <tr><td>House Shield</td><td>For two of your turns: keep 100% of your penalties (backers get nothing) and no new stakes on your home corner.</td></tr>
+      <tr><td>Control Roll</td><td>Pick one die, roll the other.</td></tr>
+      <tr><td>Master Control</td><td>Pick both dice.</td></tr>
+      <tr><td>Super Roll</td><td>Roll three dice.</td></tr>
+      <tr><td>Mega Roll</td><td>Three dice, then roll again.</td></tr>
+    </table>
+
+    <h3 id="g-rp">Roll Points (RP)</h3>
+    <figure class="guide-figure"><img src="../assets/poker-opoly/rp.jpg" alt="The Roll Points shop" loading="lazy"><figcaption>The Roll Points shop</figcaption></figure>
+    <p>Every roll banks its dice total in RP. Before rolling, buy a random bonus for 30 points, Control or Super Roll for 45, House Shield for 60, Master or Mega Roll for 90, or Wild for 120. Buying is not the same as using your one bonus per turn.</p>
+    <h3 id="g-joker">Joker Roll</h3>
+    <figure class="guide-figure"><img src="../assets/poker-opoly/joker-roll-044.jpg" alt="The animated 3D Joker appears at the championship table" loading="lazy"><figcaption>The mischievous Joker sometimes bluffs, and rarely throws a shower of prizes.</figcaption></figure>
+    <p>At random times before a player's roll, the Joker rises from the table. He may bluff and disappear, or trigger a real Joker Roll. Every possible landing space for a two- or three-dice roll receives one temporary bonus. Use a saved Control or Master Control Roll to aim for the reward you want.</p>
+    <figure class="guide-figure"><img src="../assets/poker-opoly/joker-prizes-044.jpg" alt="Glowing temporary Joker prize chips on the actual board" loading="lazy"><figcaption>Temporary prizes are marked with the same glowing bonus-chip design as the regular board.</figcaption></figure>
+    <ul><li>Free virtual house-chip prizes: +50, +100, +200 or +500.</li><li>House Shield, extra roll bonuses, a Wild, a free unowned card, or &times;2 and &times;3 Roll Points for that roll. For example, a 9 on &times;3 RP earns 27 points.</li><li>Collect only the prize on the square you land on. All remaining Joker prizes vanish immediately; ordinary board cards and permanent bonuses still follow the normal rules. All chips and prizes are virtual and non-redeemable.</li></ul>
+    <h3 id="g-stakes">Home corners and stakes</h3>
+    <p>Land on a rival's home corner to take a 5% stake in them: you then receive 5% of every penalty they collect, up to 15% per rival. Land on your own home corner and every backer loses 5%. A House Shield blocks new stakes, and a knocked-out player's stakes vanish.</p>
+
+    <h3 id="g-trade">Selling, trading and retiring</h3>
+    <figure class="guide-figure"><img src="../assets/poker-opoly/trade.jpg" alt="A card-and-chip trade offer" loading="lazy"><figcaption>A card-and-chip trade offer</figcaption></figure>
+    <ul>
+      <li><b>Sell:</b> click any card of yours (on the board or in your row) and <b>SELL</b> it back to the bank for half what you paid. It goes back on the board for sale.</li>
+      <li><b>Trade:</b> on your turn, before rolling, press <b>TRADE</b> on your menu, pick a player, choose cards and chips from both sides and <b>OFFER</b>. Robot opponents respond to trade offers. At least one card must change hands.</li>
+      <li><b>Debt:</b> if you can't pay, sell or trade to raise the chips. If you still can't settle the debt, you are out: your chips go to whoever you owed and your cards go back to the board.</li>
+      <li><b>Retire:</b> <b>RETIRE</b> on your menu leaves the game at any time (you are asked to confirm).</li>
+    </ul>
+
+    <h3 id="g-online">Play mode</h3><ul><li><b>Free single-player:</b> you and three robot opponents at one championship table, starting with 5,000 house chips.</li><li><b>Online play:</b> planned for a future update. Not included in the first release.</li></ul>
+
+    <h3 id="g-controls">Controls</h3>
+    <figure class="guide-figure"><img src="../assets/poker-opoly/menu.jpg" alt="The wrist-mounted guide and controls" loading="lazy"><figcaption>The wrist-mounted guide and controls</figcaption></figure>
+    <table>
+      <tr><th></th><th>Meta Quest</th><th>Desktop</th></tr>
+      <tr><td>Press a button or tile</td><td>Point and pull the trigger</td><td>Click</td></tr>
+      <tr><td>Dice and token</td><td>Reach and squeeze (grip or trigger), throw or carry</td><td>Click and drag</td></tr>
+      <tr><td>Spin the board</td><td>Left thumbstick left / right</td><td>Hold Q / E</td></tr>
+      <tr><td>Swing your token to you</td><td>Press the left thumbstick</td><td>R</td></tr>
+      <tr><td>Your menu</td><td>Left menu button (or Y)</td><td>Tab or M</td></tr>
+      <tr><td>Cycle collected cards</td><td>Right thumbstick left / right</td><td>Left / Right arrows</td></tr>
+    </table>
+    <h3 id="g-fan">Your card fan and settings</h3>
+    <figure class="guide-figure"><img src="../assets/poker-opoly/fan.jpg" alt="The recessed interactive card fan" loading="lazy"><figcaption>The recessed interactive card fan</figcaption></figure>
+    <p>Cycle your complete card collection with the right stick. Tap a card to raise and pin it while other cards cycle, then tap again to return it. Open the wrist menu manually when you need it. Rearrange visible cards. The left wrist menu includes audio, vibration, player-figure and board rotation settings. Live voice chat is not implemented.</p>
+    <p class="small">The same illustrated guide is in the game: HOW TO PLAY in the lobby, and on your wrist menu during play.</p>
+  </section>
+
+  <section>
+    <h2>Free to play on Meta Quest</h2><p>One championship table, one human player and three robot opponents. Learn the board, collect cards and outlast your rivals using 5,000 free house chips. Play does not require a paid chip wallet.</p><p class="status-note">Intended for adults. All chips are fictional, non-redeemable game currency. No real-money wagering, prizes, redemption or cash-out. Online play, wallet purchases and prize-chip rankings are not included in the first release.</p>
+  </section>
+
+  <section>
+    <h2>Made for VR</h2>
+    <ul>
+      <li>Pick up and throw the dice, carry your token, and flip cards over in your hands.</li>
+      <li>A championship arena with live scoreboards, hand-rank screens and arena lights.</li>
+      <li>Your menu is always one button away on the left controller: bonuses, your cards, trading, the guide and RETIRE.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Contact</h2>
+    <p>Questions or ideas? Email <a class="mail" href="mailto:bigslickgames@gmail.com">bigslickgames@gmail.com</a>. <a class="mail" href="./poker-opoly-privacy.html">Poker-Opoly VR Privacy Policy</a>.</p>
+    <p class="small">&copy; Big Slick Games Pty Ltd. Poker-Opoly VR is an original game by Big Slick Games.</p>
+  </section>
+<div class="bsg-sitefoot"><span>Big Slick Games</span><a href="../contact.html">Support</a><a href="../privacy.html">Privacy</a><a href="../terms.html">Terms</a></div>
+</main>
+</body>
+</html>
