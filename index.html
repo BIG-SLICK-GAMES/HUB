@@ -2,23 +2,36 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- BSG arrival intro. Insert near START of <head>, before main styles. -->
+<style>
+html.bsg-intro-pending::before{content:"";position:fixed;inset:0;background:#000;z-index:2147483646;pointer-events:none;animation:bsgIntroFailOpen 2s both}
+@keyframes bsgIntroFailOpen{0%,85%{opacity:1;visibility:visible}100%{opacity:0;visibility:hidden}}
+@media(prefers-reduced-motion:reduce){html.bsg-intro-pending::before{display:none}}
+</style>
+<script>
+(()=>{try{const k='bsg:studio-intro:v1',r=document.documentElement;if(sessionStorage.getItem(k)==='1'||matchMedia('(prefers-reduced-motion: reduce)').matches)return;r.dataset.bsgIntroStart=String(Date.now());r.classList.add('bsg-intro-pending');setTimeout(()=>{r.classList.remove('bsg-intro-pending');delete r.dataset.bsgIntroStart},2000)}catch(_){}})();
+</script>
+<link rel="stylesheet" href="/assets/bsg-intro/intro.css">
+<script defer src="/assets/bsg-intro/intro.js" data-video="/assets/bsg-intro/bsg-light-up.mp4"></script>
+<!-- End BSG arrival intro. -->
+
 <title>Big Slick Games — Game Lobby</title>
 <meta name="description" content="Big Slick Games lobby: 21 Hold'em VR on Meta Quest, Launch 3001 on PC, browser games and apps. Join the community on Discord.">
-<meta name="theme-color" content="#0d1017">
+<meta name="theme-color" content="#050609">
 <meta property="og:title" content="Big Slick Games — Game Lobby">
 <meta property="og:description" content="21 Hold'em VR on Meta Quest, PC and browser games. Join the community on Discord.">
 <meta property="og:image" content="https://bigslickgames.com/assets/holdem-vr-keyart.jpg">
 <link rel="icon" href="assets/bsg-logo-center.png">
-<link rel="stylesheet" href="lobby.css">
-<script src="lobby.js" defer></script>
-<meta name="bsg-template-version" content="1"><link rel="stylesheet" href="assets/bsg-template.css?v=c8a443b">
+<link rel="stylesheet" href="lobby.css?v=neon-20270102">
+<script src="lobby.js?v=neon-20270102" defer></script>
+<meta name="bsg-template-version" content="1"><link rel="stylesheet" href="assets/bsg-template.css?v=neon-20270102">
 </head>
 <body class="bsg-template bsg-lobby">
 <a class="skip" href="#games">Skip to games</a>
 
 <!-- SIDEBAR -->
 <aside class="sidebar" id="sidebar" aria-label="Lobby navigation">
-  <a class="logo" href="#top"><img src="assets/bsg-logo-center.png" alt=""><span>BIG SLICK<small>GAMES</small></span></a>
+  <a class="logo" href="#top"><img src="assets/bsg-neon-mark.webp" alt=""><span>BIG SLICK<small>GAMES</small></span></a>
   <a class="cta-side" href="games/21-holdem-vr.html"><span class="ico">🥽</span> Get 21 Hold'em VR</a>
   <nav class="side-nav">
     <p class="side-title">Games</p>
@@ -48,7 +61,7 @@
 <!-- TOP BAR -->
 <header class="topbar">
   <button class="burger" id="burger" aria-label="Open menu" aria-controls="sidebar" aria-expanded="false"><i></i><i></i><i></i></button>
-  <a class="logo mobile-logo" href="#top"><img src="assets/bsg-logo-center.png" alt="Big Slick Games"></a>
+  <a class="logo mobile-logo" href="#top"><img src="assets/bsg-neon-mark.webp" alt="Big Slick Games"></a>
   <label class="search"><span aria-hidden="true">🔍</span><input id="search" type="search" placeholder="Search games" autocomplete="off" aria-label="Search games"></label>
   <div class="top-actions">
     <a class="btn outline" href="https://www.facebook.com/profile.php?id=61576097674557" target="_blank" rel="noopener">Facebook</a>
@@ -57,6 +70,8 @@
 </header>
 
 <main>
+<div class="studio-heading"><div><p class="studio-kicker">BIG SLICK GAMES</p><p class="studio-title">Game lobby</p><p class="studio-subtitle">Meta Quest &bull; Mobile &bull; PC &bull; Browser</p></div><div class="studio-mark" aria-hidden="true"><img src="assets/bsg-neon-mark.webp" alt=""></div></div>
+
 <!-- HERO SLIDER + SIDE PROMOS -->
 <section class="hero" aria-label="Featured">
   <div class="slider" id="slider">
@@ -185,8 +200,8 @@
 
 <footer class="foot">
   <div class="foot-cols">
-    <div><a class="logo" href="#top"><img src="assets/bsg-logo-center.png" alt=""><span>BIG SLICK<small>GAMES</small></span></a><p>Independent games and everyday apps.</p></div>
-    <div><h4>Games</h4><a href="games/21-holdem-vr.html">21 Hold'em VR</a><a href="games/poker-opoly-vr.html">Poker-Opoly VR</a><a href="https://bigslickgames.com/Launch3001/download/">Launch 3001</a><a href="https://bigslickgames.com/21holdem/">21 Hold'em</a><a href="https://bigslickgames.com/BALLHD/">BALL</a></div>
+    <div><a class="logo" href="#top"><img src="assets/bsg-neon-mark.webp" alt=""><span>BIG SLICK<small>GAMES</small></span></a><p>Independent games and everyday apps.</p></div>
+    <div><h4>Games</h4><a href="games/21-holdem-vr.html">21 Hold'em VR</a><a href="games/poker-opoly-vr.html">Poker-Opoly VR</a><a href="games/21-shakem.html">21 Shake&#39;m</a><a href="https://bigslickgames.com/Launch3001/download/">Launch 3001</a><a href="https://bigslickgames.com/21holdem/">21 Hold'em</a><a href="https://bigslickgames.com/BALLHD/">BALL</a></div>
     <div><h4>Community</h4><a href="https://discord.gg/5GCfFpexYw" target="_blank" rel="noopener">Discord</a><a href="https://www.facebook.com/profile.php?id=61576097674557" target="_blank" rel="noopener">Facebook</a></div>
     <div><h4>Help</h4><a href="contact.html">Contact</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></div>
   </div>

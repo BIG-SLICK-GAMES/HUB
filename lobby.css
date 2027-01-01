@@ -200,3 +200,13 @@ dialog#lightbox .close{position:absolute;top:8px;right:8px;width:36px;height:36p
   .top-actions .btn{padding:8px 12px}
 }
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* BSG v2 slide art stays here so relative CMS/hero URLs resolve from site root. */
+body.bsg-lobby .slide.fit{
+ background:linear-gradient(90deg,#060a12 0%,#060a12 30%,#060a12dd 40%,#060a1200 70%),var(--bg) right center/auto 100% no-repeat,#060a12
+}
+body.bsg-lobby .slide:not(.fit){background:linear-gradient(90deg,#050812f0 0%,#0508129c 42%,#05081222 85%),var(--bg) center/cover}
+@media(max-width:560px){
+body.bsg-lobby .slide.fit{background:linear-gradient(0deg,#060a12 0%,#060a12 42%,#060a12ee 49%,#060a1200 75%),var(--bg) center top/100% auto no-repeat,#060a12}
+body.bsg-lobby .slide:not(.fit){background:linear-gradient(0deg,#050812f5 0%,#050812ad 48%,#05081222 84%),var(--bg) center/cover}
+}

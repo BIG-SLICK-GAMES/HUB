@@ -63,7 +63,7 @@
     const pick = games[Math.random() * games.length | 0];
     pick.scrollIntoView({ block: "center", behavior: reduce ? "auto" : "smooth" });
     pick.querySelector(".thumb").animate?.([{ boxShadow: "0 0 0 0 #ff8a1f" }, { boxShadow: "0 0 0 6px #ff8a1f" }, { boxShadow: "0 0 0 0 #ff8a1f" }], { duration: 700, iterations: 3 });
-    setTimeout(() => pick.querySelector(".play").focus({ preventScroll: true }), 400);
+    setTimeout(() => pick.querySelector(".play,.info")?.focus({ preventScroll: true }), 400);
   });
 
   /* ---------- lounge strip + lightbox ---------- */

@@ -1,0 +1,84 @@
+/* Only affects the temporary movie dialog: does not hide or change site content. */
+.bsg-intro-overlay {
+  --bsg-intro-ready: 1;
+  box-sizing: border-box;
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: #000;
+  color: #fff;
+  overflow: hidden;
+  overscroll-behavior: contain;
+  opacity: 1;
+  z-index: 2147483647;
+}
+.bsg-intro-overlay[open] { display: grid; place-items: center; }
+.bsg-intro-overlay::backdrop { background: transparent; }
+.bsg-intro-video {
+  display: block;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  object-fit: contain;
+  object-position: center;
+  background: #000;
+  pointer-events: none;
+}
+.bsg-intro-skip {
+  position: absolute;
+  z-index: 1;
+  inset-block-start: max(14px, env(safe-area-inset-top, 0px));
+  inset-inline-end: max(14px, env(safe-area-inset-right, 0px));
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0.6rem 1rem;
+  border: 1px solid #73808a;
+  border-radius: 999px;
+  background: #0e1418;
+  color: #eff5ff;
+  font: 600 0.9rem/1.2 system-ui, -apple-system, sans-serif;
+  letter-spacing: .01em;
+  text-transform: none;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.bsg-intro-skip:hover, .bsg-intro-skip:focus-visible {
+  border-color: #46e9ff;
+  color: #46e9ff;
+  outline: 2px solid #46e9ff;
+  outline-offset: 3px;
+}
+.bsg-intro-overlay.bsg-intro-revealing {
+  opacity: 0;
+  transition: opacity 750ms cubic-bezier(.2,.65,.3,1);
+  pointer-events: none;
+}
+.bsg-intro-overlay.bsg-intro-fast { transition-duration: 150ms; }
+@media (prefers-reduced-motion: reduce) {
+  .bsg-intro-overlay.bsg-intro-revealing { transition: none; }
+}
+/* The approved sign occupies the centre of a landscape movie. Enlarge that
+   central composition on tall phones by cropping only empty side scenery. */
+@media (max-aspect-ratio: 3/4) {
+  .bsg-intro-video {
+    inset: auto;
+    left: 50%;
+    top: 50%;
+    width: 190vw;
+    max-width: none;
+    height: auto;
+    max-height: 100%;
+    aspect-ratio: 16/9;
+    transform: translate(-50%, -50%);
+  }
+}
